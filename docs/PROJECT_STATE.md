@@ -1,5 +1,13 @@
 # Project state
 
+## Cross-platform prerelease preparation
+
+The prebuilt installer can validate and restore a Continuum backup during first setup with `install --restore-from BACKUP`. Existing databases and SQLite sidecars are protected. Windows now exposes the same SQLite check, snapshot, export, restore, and confirmed deletion commands as Linux and macOS. Windows uses inherited permissions, and publication of new lifecycle files requires a local filesystem that supports hard links. The [migration walkthrough](site/data.html#move-to-another-computer) explains moving data from an older machine without copying a live database.
+
+The earlier package workflow passed on native Linux x64, macOS Apple silicon, macOS Intel, and Windows x64 runners. The expanded local Linux smoke also passed the installed launcher, MCP visibility with a context On and Off, fresh server startup, data preservation on reinstall and uninstall, and backup migration into a clean installation. The expanded matrix runs on the release commit. Native runner checks exercise the actual OS and package. Signed-in Brave tests on Windows and macOS remain separate.
+
+Vercel is the documentation target. The repository provides its static-build configuration. On this workstation, Vercel CLI returned `login_required` because its saved session has expired. Hosted URL checks are pending authorized Vercel access. GitHub Releases hosts the downloadable installer bundles.
+
 ## Repository bootstrap and documentation build
 
 The hosted documentation uses SvelteKit 3.5.3, Svelte 5.61.1, Vite 8.4.4, and Tailwind CSS 4.3.5. The same articles and shared assets remain available offline. The production build and a link and asset check passed for all seven hosted and offline pages. The README starts with per-user setup and distinguishes desktop Brave registration from browser provider support. Pull requests to `main` run the native, fixture, and website checks. Package builds remain a separate manual workflow.

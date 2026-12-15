@@ -3,7 +3,6 @@ mod context;
 mod continuity;
 mod delivery;
 mod library;
-#[cfg(unix)]
 mod lifecycle;
 mod mcp;
 mod native;
@@ -89,7 +88,6 @@ fn run() -> Result<(), Box<dyn Error>> {
         }
         _ => {}
     }
-    #[cfg(unix)]
     if let Some(
         command @ ("check"
         | "backup"

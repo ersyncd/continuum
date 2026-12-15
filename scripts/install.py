@@ -186,6 +186,8 @@ def main():
     install.add_argument("--binary", type=Path, default=ROOT / "target/release" / BINARY_NAME)
     install.add_argument("--extension-id", type=id_type)
     install.add_argument("--managed-extension", action="store_true", help="Register the installed Bridge folder")
+    install.add_argument("--restore-from", type=Path, metavar="BACKUP",
+                         help="Restore a Continuum backup on the first install")
     doctor = sub.add_parser("doctor")
     doctor.add_argument("--extension-id", type=id_type)
     agent = sub.add_parser("agent", help="Register Continuum in the selected agent's user configuration")
@@ -210,6 +212,10 @@ def main():
     if args.operation == "install":
         if args.extension_id and args.managed_extension:
             raise ValueError("Choose either --managed-extension or --extension-id")
+        if args.restore_from is not None and any(
+            os.path.lexists(data / f"context.sqlite{suffix}") for suffix in ("", "-wal", "-shm", "-journal")
+        ):
+            raise ValueError("Cannot restore into an existing installation database or SQLite sidecar")
         previous = ensure_owned_manifest(registration, host)
         if WINDOWS:
             registered_on_windows(registration)
@@ -221,6 +227,8 @@ def main():
             raise ValueError("Build the release binary first or pass an executable with --binary")
         assets = {name: (ROOT / "extension" / name).read_bytes() for name in EXTENSION_FILES}
         private_directory(data)
+        if args.restore_from is not None:
+            subprocess.run([args.binary.resolve(), "restore", args.restore_from, db], check=True)
         private_directory(runtime)
         write(marker, INSTALL_MARKER)
         private_directory(extension)
@@ -299,7 +307,7 @@ def main():
             raise ValueError(f"Registered extension ID {extension_id} does not match {args.extension_id}")
         if host.is_symlink() or (not WINDOWS and host.read_bytes() != launcher.encode()):
             raise ValueError("Native Messaging launcher differs from the generated binary and database configuration")
-        subprocess.run([binary, "sqlite-info" if WINDOWS else "check", db], check=True)
+        subprocess.run([binary, "check", db], check=True)
         request = b'{"op":"health"}'
         try:
             output = subprocess.run(

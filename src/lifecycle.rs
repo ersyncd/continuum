@@ -4,12 +4,13 @@ use rusqlite::{
     backup::{Backup, StepResult},
     params,
 };
+#[cfg(unix)]
+use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::{
     error::Error,
     ffi::OsStr,
     fs::{self, DirBuilder, File, OpenOptions},
     io::{BufWriter, Write},
-    os::unix::fs::{DirBuilderExt, OpenOptionsExt},
     path::{Path, PathBuf},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
@@ -26,7 +27,10 @@ impl Staging {
             .unwrap_or(Path::new("."));
         let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let dir = parent.join(format!(".continuum-{}-{stamp}", std::process::id()));
-        DirBuilder::new().mode(0o700).create(&dir)?;
+        let mut builder = DirBuilder::new();
+        #[cfg(unix)]
+        builder.mode(0o700);
+        builder.create(&dir)?;
         Ok(Self(dir))
     }
 }
@@ -142,13 +146,17 @@ fn verify(db: &mut Connection) -> Result<()> {
     Ok(())
 }
 
+fn create_private_file(path: &Path) -> std::io::Result<File> {
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    options.mode(0o600);
+    options.open(path)
+}
+
 fn snapshot(source: &Path, output: &Path) -> Result<()> {
     let from = open_source(source)?;
-    OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .mode(0o600)
-        .open(output)?;
+    create_private_file(output)?;
     let mut to = Connection::open(output)?;
     {
         let backup = Backup::new(&from, &mut to)?;
@@ -186,25 +194,22 @@ fn ensure_unused(destination: &Path) -> Result<()> {
 }
 
 fn publish(staged: &Path, destination: &Path) -> Result<()> {
-    File::open(staged)?.sync_all()?;
+    OpenOptions::new().write(true).open(staged)?.sync_all()?;
     fs::hard_link(staged, destination)?;
-    let parent = destination
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or(Path::new("."));
-    File::open(parent)?.sync_all()?;
+    #[cfg(unix)]
+    {
+        let parent = destination
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new("."));
+        File::open(parent)?.sync_all()?;
+    }
     Ok(())
 }
 
 fn export(source: &Path, destination: &Path) -> Result<()> {
     let db = open_source(source)?;
-    let mut file = BufWriter::new(
-        OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(destination)?,
-    );
+    let mut file = BufWriter::new(create_private_file(destination)?);
     writeln!(file, r#"{{"type":"continuum_export","version":1}}"#)?;
     let schema_version = store::schema_version(&db)?;
     if schema_version >= 3 {

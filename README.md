@@ -13,7 +13,9 @@ Continuum lets coding agents find the relevant context in the browser chats you 
 
 ## Install
 
-**Use a prebuilt bundle if you have one.** It includes the native executable, Bridge, and a per-user installer. Follow the [platform instructions](docs/site/install.html) or copy the [agent-assisted setup prompt](docs/site/install.html#agent-installer). Public downloads and a browser store listing are pending. Maintainers with repository access can use the [bundle workflow](.github/workflows/packages.yml).
+**Start with the [prebuilt installer bundles](https://github.com/ersyncd/continuum/releases).** Sign in to GitHub with repository access. Choose Windows x64, macOS (Apple silicon or Intel), or Linux x64. The bundle includes the native executable, Bridge, and an installer that runs with Python 3.9 or later. See [installation by platform](docs/site/install.html) or the [agent-assisted setup prompt](docs/site/install.html#agent-installer).
+
+Moving to another OS? [Create a backup and restore it during your first install](docs/site/data.html#move-to-another-computer). Browser sign-in and agent setup belong to the new computer.
 
 **Build from source** with Rust, Cargo, a C toolchain for bundled SQLite, and Python 3.9+ for setup.
 
@@ -29,7 +31,7 @@ On Windows, use `py -3` in place of `python3`. The installer prints the managed 
 2. Open Bridge from the browser toolbar and look for **Local bridge · Connected**.
 3. Follow the [agent setup guide](docs/site/agents.html) for Codex, Grok Build, or OpenCode. Open a fresh agent session and run `list_projects` through MCP to check the second connection.
 
-Desktop Brave can be used alongside your default browser. The installer registers Native Messaging for Brave. Desktop Linux x86-64 has verified browser and installer coverage. The bundle recipes also target macOS (Apple silicon and Intel) and Windows x64, where native browser acceptance is pending. Chrome and Edge need browser-specific host registration and testing. Firefox and Safari are outside current support.
+The installer registers Native Messaging for desktop Brave Stable. See [current verification results](docs/PROJECT_STATE.md) for installer and browser coverage by platform. Chrome and Edge need browser-specific host registration and testing. Firefox and Safari are outside current support.
 
 ## Use it
 
@@ -75,3 +77,5 @@ The [integration guide](docs/INTEGRATION_TEST.md) covers disposable Brave profil
 ### Branching and releases
 
 Keep `main` ready to build. Branch from `main` with a short name such as `fix/bridge-reload`, open a pull request, wait for checks, then squash merge and delete the branch. The [Checks workflow](.github/workflows/checks.yml) validates the native build, fixture regressions, and the documentation site. Package artifacts are built with a separate manual workflow. Publishing downloads and deploying the site are separate release actions.
+
+Vercel serves the static documentation. Import the repository with its root directory set to the repository root so [vercel.json](vercel.json) can build the website along with the shared articles and assets. From an authenticated terminal, use `vercel deploy` for a preview and `vercel deploy --prod` for production. Keep downloads on GitHub Releases.
