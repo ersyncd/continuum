@@ -1,12 +1,14 @@
 # Project state
 
-## Cross-platform prerelease preparation
+## Continuum Lite 0.1.0 prerelease
 
 The prebuilt installer can validate and restore a Continuum backup during first setup with `install --restore-from BACKUP`. Existing databases and SQLite sidecars are protected. Windows now exposes the same SQLite check, snapshot, export, restore, and confirmed deletion commands as Linux and macOS. Windows uses inherited permissions, and publication of new lifecycle files requires a local filesystem that supports hard links. The [migration walkthrough](site/data.html#move-to-another-computer) explains moving data from an older machine without copying a live database.
 
-The earlier package workflow passed on native Linux x64, macOS Apple silicon, macOS Intel, and Windows x64 runners. The expanded local Linux smoke also passed the installed launcher, MCP visibility with a context On and Off, fresh server startup, data preservation on reinstall and uninstall, and backup migration into a clean installation. The expanded matrix runs on the release commit. Native runner checks exercise the actual OS and package. Signed-in Brave tests on Windows and macOS remain separate.
+The [private prerelease](https://github.com/ersyncd/continuum/releases/tag/v0.1.0) includes four prebuilt bundles and their checksums. The [release package matrix](https://github.com/ersyncd/continuum/actions/runs/49677192258) passed on native Linux x64, macOS Apple silicon, macOS Intel, and Windows x64 runners. Its source tree matches the release tag. Each package passed the installed launcher, MCP visibility with a context On and Off, fresh server startup, data preservation on reinstall and uninstall, and backup restore into a clean installation on that runner. The downloaded Linux archive also passed locally with Cargo off PATH. Direct Linux-to-Windows data transfer and signed-in toolbar tests on Windows and macOS remain unverified.
 
 Vercel is the documentation target. The repository provides its static-build configuration. On this workstation, Vercel CLI returned `login_required` because its saved session has expired. Hosted URL checks are pending authorized Vercel access. GitHub Releases hosts the downloadable installer bundles.
+
+Rust checks, the SvelteKit build, and installer regression passed. Disposable Brave and Codex App Server passed the Lite suite using synthetic pages for ChatGPT, Gemini, and DeepSeek. The workstation's registered Brave host returned a healthy response and the current MCP session returned an empty enabled-context list. The authorized ChatGPT context was Off. Settings were preserved, so a new signed-in three-provider round trip and restart on this release remain pending. Earlier signed-in results are recorded below by version.
 
 ## Repository bootstrap and documentation build
 
