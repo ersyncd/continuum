@@ -13,7 +13,7 @@ Continuum lets coding agents find the relevant context in the browser chats you 
 
 ## Install
 
-**Start with the [prebuilt installer bundles](https://github.com/ersyncd/continuum/releases).** Sign in to GitHub with repository access. Choose Windows x64, macOS (Apple silicon or Intel), or Linux x64. The bundle includes the native executable, Bridge, and an installer that runs with Python 3.9 or later. See [installation by platform](docs/site/install.html) or the [agent-assisted setup prompt](docs/site/install.html#agent-installer).
+**Start with the [0.1.0 prerelease bundles](https://github.com/ersyncd/continuum/releases/tag/v0.1.0).** Sign in to GitHub with repository access. Choose Windows x64, macOS (Apple silicon or Intel), or Linux x64. The bundle includes the native executable, Bridge, the offline guide at `docs/site/index.html`, and an installer that runs with Python 3.9 or later. See [installation by platform](docs/site/install.html) or the [agent-assisted setup prompt](docs/site/install.html#agent-installer).
 
 Moving to another OS? [Create a backup and restore it during your first install](docs/site/data.html#move-to-another-computer). Browser sign-in and agent setup belong to the new computer.
 
@@ -49,7 +49,7 @@ The [data guide](docs/site/data.html) covers checking SQLite integrity, creating
 
 ## Development
 
-The public documentation build uses SvelteKit and Tailwind. The same content is available offline at [docs/site/index.html](docs/site/index.html). Use Node.js 22.17+ on the 22.x line or Node.js 24+ for website development.
+The documentation site uses SvelteKit and Tailwind. The same content is available offline at [docs/site/index.html](docs/site/index.html). Use Node.js 22.17+ on the 22.x line or Node.js 24+ for website development.
 
 ```sh
 cd website

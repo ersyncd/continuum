@@ -4,7 +4,7 @@ Run `python3 scripts/validate.py --lite` to verify that the actual Bridge record
 
 ## Clean install and toolbar acceptance
 
-Build the Linux package with `python3 scripts/package_linux.py` and pass the resulting archive path to `python3 scripts/validate_package.py`. The package test checks the checksum, managed origin, native host, matching database identity, reinstall, and data retention without a signed-in browser.
+Build an archive on the target operating system with `python3 scripts/package_release.py` or download it with its checksum from the [private prerelease](https://github.com/ersyncd/continuum/releases/tag/v0.1.0). Run `python3 scripts/validate_package.py ARCHIVE` with Python 3.12 or later for the test harness. Use `py -3` on Windows. The harness uses disposable data and verifies the checksum, installed Native Messaging launcher and managed origin, shared database over MCP, context access On and Off, a fresh MCP process, reinstall, backup and first-install restore, and data retention after uninstall. This is native package and protocol evidence. Browser toolbar and signed-in provider tests are separate.
 
 For the first-run browser check, install the verified archive under disposable user directories with Cargo off PATH. Follow [Installation](site/install.html) with a disposable Brave profile. Load the printed managed folder, open the real toolbar popup, and verify **Connected**, an empty context list, and the same database ID under **Connection details** and in `doctor`. On a supported chat, select **Full panel** and verify that the dialog is centered, stays on the same URL, and shows the same database ID. Close it with **×**, reopen it, and close it with Escape. Verify the tab count stays the same throughout. Test each coding agent with its own isolated configuration using [Coding agents](site/agents.html). Record client discovery separately from model tool calls. Results are in [Project state](PROJECT_STATE.md).
 
@@ -37,7 +37,7 @@ For signed-in acceptance on the authorized conversation, connect the chat from t
 
 ## Set up
 
-1. Build the locked release. Follow [per-user setup](../README.md#per-user-linux-installation) only when the user approves persistent changes. For an isolated test, use the [disposable profile setup](../README.md#manual-lite-setup-on-brave-linux), or run the installer with absolute disposable XDG directories. A separate profile may require the user to sign in themselves.
+1. Follow [per-user setup](site/install.html) only when the user approves persistent changes. For an isolated test on Linux, run setup with absolute disposable XDG configuration and data directories and use a disposable Brave profile. An authenticated provider test needs an authorized signed-in session.
 2. Load the installed extension directory in Brave. The installer already registers the managed directory. The manual disposable profile instructions use separate registration. Create two synthetic projects for the historical preview workflow below, A and B, and record their IDs.
 3. Capture only in A. For each scenario, compare the popup with the rendered user and assistant messages before saving. Record omissions or mismatches without recording the content. The adapter can include rendered messages currently outside the viewport. It does not scroll, load earlier portions, or infer response completeness. The preview marks an observable streaming response and otherwise reports unknown response state.
 
