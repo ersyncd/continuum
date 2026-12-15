@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Continuum Bridge Phase 1</title>
+<form>
+  <label>Key <input name="key" required maxlength="128"></label>
+  <label>Value <input name="value" maxlength="16384"></label>
+  <button name="op" value="put">Write</button>
+  <button name="op" value="get">Read</button>
+</form>
+<pre id="result" aria-live="polite"></pre>
+<script src="proof.js"></script>
+</html>

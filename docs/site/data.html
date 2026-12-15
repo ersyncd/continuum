@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data and recovery · Continuum Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="../../extension/continuum.svg" type="image/svg+xml">
+  <script src="docs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img class="brand-mark" src="../../extension/continuum.svg" width="32" height="32" alt=""><span>Continuum <small>Docs</small></span></a>
+      <div class="theme-picker" role="group" aria-label="Color theme" data-theme-picker hidden>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <details class="docs-menu">
+      <summary>Documentation</summary>
+      <nav class="sidebar" aria-label="Documentation">
+        <a href="index.html">Overview</a>
+        <a href="install.html">Installation</a>
+        <a href="getting-started.html">Getting started</a>
+        <a href="agents.html">Coding agents</a>
+        <a href="reference.html">MCP reference</a>
+        <a href="data.html" aria-current="page">Data & recovery</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+    </details>
+    <details class="section-menu">
+      <summary>On this page</summary>
+      <nav class="page-nav" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#back-up-validate-and-export">Back up, validate, and export</a></li>
+          <li><a href="#upgrade">Upgrade</a></li>
+          <li><a href="#uninstall">Uninstall</a></li>
+        </ul>
+      </nav>
+    </details>
+    <main id="content" class="prose">
+      <h1>Data and recovery</h1>
+      <p class="lede">Bridge and your agent share one local <code>context.sqlite</code> file in the Continuum data directory.</p>
+      <ul>
+        <li>Linux: <code>$XDG_DATA_HOME/continuum</code> (default <code>~/.local/share/continuum</code>).</li>
+        <li>macOS: <code>~/Library/Application Support/Continuum</code>.</li>
+        <li>Windows: <code>%LOCALAPPDATA%\Continuum</code>.</li>
+      </ul>
+      <h2 id="back-up-validate-and-export" tabindex="-1">Back up, validate, and export</h2>
+      <p>The CLI integrity, backup, restore, and export commands below are available on Linux and macOS. Use the variables from the <a href="agents.html">manual agent setup</a> and choose new output paths in an existing private directory.</p>
+<div class="command"><div class="command-head">Check, back up, restore, and export</div><pre tabindex="0"><code>&quot;$continuum_bin&quot; check &quot;$continuum_db&quot;
+&quot;$continuum_bin&quot; backup &quot;$continuum_db&quot; /path/to/backup.sqlite
+&quot;$continuum_bin&quot; restore /path/to/backup.sqlite /path/to/recovered.sqlite
+&quot;$continuum_bin&quot; check /path/to/recovered.sqlite
+&quot;$continuum_bin&quot; export &quot;$continuum_db&quot; /path/to/context.jsonl</code></pre></div>
+      <p>Backup uses a SQLite snapshot that includes committed WAL data. Restore writes a fresh validated database. JSON Lines is for export. Keep the original database while you verify recovery in an isolated setup.</p>
+      <h2 id="upgrade" tabindex="-1">Upgrade</h2>
+      <p>Exit running agent sessions before replacing the binary. Extract the newer archive and run <code>./install.sh</code> or <code>.\install.ps1</code>. If Windows reports the executable is in use, close Brave before retrying. Reload Bridge, refresh provider tabs, and start a fresh agent session.</p>
+      <h2 id="uninstall" tabindex="-1">Uninstall</h2>
+      <p>Remove Bridge from the browser’s Extensions page and remove only the <code>continuum</code> registration from each agent you configured. Then run:</p>
+<div class="command"><div class="command-head">Linux and macOS</div><pre tabindex="0"><code>./install.sh uninstall</code></pre></div>
+<div class="command"><div class="command-head">Windows · PowerShell</div><pre tabindex="0"><code>.\install.ps1 uninstall</code></pre></div>
+      <aside class="callout callout-success"><h3>Uninstall keeps your database</h3><p>The installer removes its application files and host registration. Your saved database remains in its data directory.</p></aside>
+      <aside class="callout callout-caution"><h3>Deletion and copies</h3><p>To delete a shared context, use its trash icon and review the confirmation. Logical deletion can leave copies in SQLite free pages, WAL files, exports, and backups.</p></aside>
+    </main>
+  </div>
+  <footer>Continuum Lite · Local-first context for browser chats and coding agents</footer>
+</body>
+</html>

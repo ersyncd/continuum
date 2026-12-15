@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum Bridge</title>
+<link rel="icon" href="continuum.svg" type="image/svg+xml">
+<link rel="stylesheet" href="bridge.css">
+<div class="popup-shell">
+<header class="app-header">
+  <img class="brand-mark" src="continuum.svg" width="32" height="32" alt="">
+  <div class="app-title">
+    <h1>Continuum Bridge</h1>
+    <span id="bridge-state" class="connection-badge" data-state="connecting" role="status" aria-label="Local bridge connection">Connecting</span>
+  </div>
+  <button id="open-panel" type="button" aria-label="Open full panel" hidden>
+    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 10h6m-6 4h6"/></svg>
+    Full panel
+  </button>
+  <button id="close-panel" type="button" aria-label="Close full panel" hidden>
+    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+</header>
+<p id="panel-error" role="status"></p>
+<main>
+<section class="panel" id="contexts" aria-labelledby="contexts-title">
+  <h2 id="contexts-title">Shared contexts</h2>
+  <ul id="context-list" aria-label="Contexts"></ul>
+  <div id="context-empty" class="empty-state" hidden>
+    <strong>No shared contexts yet</strong>
+    <p>Choose <b>Start</b> above the message box in a supported chat to share it.</p>
+  </div>
+  <form id="rename-project" hidden>
+    <label>Context name <input name="name" required maxlength="160"></label>
+    <div class="actions"><button type="button" id="cancel-rename">Cancel</button><button>Rename</button></div>
+  </form>
+  <details id="request-panel">
+  <summary>Shared inbox</summary>
+  <p class="help">Questions and replies for the selected context.</p>
+  <p class="help panel-only">To prepare a draft, open Bridge from the toolbar while the linked chat is active.</p>
+  <button id="refresh-requests">Refresh</button>
+  <p id="context-status" role="status"></p>
+  <ol id="context-requests"></ol>
+</details>
+</section>
+<details id="diagnostics">
+  <summary>Connection details</summary>
+  <p id="extension-id"></p>
+  <p>The chat controls appear when the browser allows Bridge on a supported chat site.</p>
+  <button id="check-host">Check native host</button>
+  <p id="host-status" role="status"></p>
+  <p class="help">To verify an active coding agent, run Continuum’s <code>list_projects</code> tool in its MCP session and check that it returns the contexts shown here.</p>
+</details>
+</main>
+</div>
+<dialog id="remove-context" aria-labelledby="remove-context-title" aria-describedby="remove-context-description">
+  <h2 id="remove-context-title">Remove shared context?</h2>
+  <p id="remove-context-description">This permanently deletes the saved context and disconnects its linked chats from Continuum.</p>
+  <p id="remove-context-error" role="alert"></p>
+  <form method="dialog" class="actions">
+    <button value="cancel" autofocus>Cancel</button>
+    <button value="remove" class="danger">Remove</button>
+  </form>
+</dialog>
+<script src="bridge.js" type="module"></script>
+</html>

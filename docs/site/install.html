@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation · Continuum Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="../../extension/continuum.svg" type="image/svg+xml">
+  <script src="docs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img class="brand-mark" src="../../extension/continuum.svg" width="32" height="32" alt=""><span>Continuum <small>Docs</small></span></a>
+      <div class="theme-picker" role="group" aria-label="Color theme" data-theme-picker hidden>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <details class="docs-menu">
+      <summary>Documentation</summary>
+      <nav class="sidebar" aria-label="Documentation">
+        <a href="index.html">Overview</a>
+        <a href="install.html" aria-current="page">Installation</a>
+        <a href="getting-started.html">Getting started</a>
+        <a href="agents.html">Coding agents</a>
+        <a href="reference.html">MCP reference</a>
+        <a href="data.html">Data & recovery</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+    </details>
+    <details class="section-menu">
+      <summary>On this page</summary>
+      <nav class="page-nav" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#extract-and-install">Linux</a></li>
+          <li><a href="#macos">macOS</a></li>
+          <li><a href="#windows">Windows</a></li>
+          <li><a href="#load-and-register-bridge">Load and verify Bridge</a></li>
+          <li><a href="#agent-installer">Agent-assisted setup</a></li>
+          <li><a href="#build-from-source-or-install-a-custom-binary">Build from source or install a custom binary</a></li>
+        </ul>
+      </nav>
+    </details>
+    <main id="content" class="prose">
+      <h1>Installation</h1>
+      <p class="lede">Set up Continuum for your account on Linux, macOS, or Windows.</p>
+      <ol class="setup-path">
+        <li><a href="#prerequisites"><span aria-hidden="true">1</span> Get the installer for your system</a></li>
+        <li><a href="#load-and-register-bridge"><span aria-hidden="true">2</span> Load Bridge and check the connection</a></li>
+        <li><a href="agents.html"><span aria-hidden="true">3</span> Connect your coding agent</a></li>
+      </ol>
+      <h2 id="prerequisites" tabindex="-1">Prerequisites</h2>
+      <ul>
+        <li>The archive for your OS and CPU, and Python 3.9 or newer for setup. Linux also requires a compatible glibc installation.</li>
+        <li>The regular desktop edition of Brave Stable and a chat in ChatGPT, Gemini, or DeepSeek.</li>
+        <li>One coding agent you already use, such as Codex, Grok Build, or OpenCode. You can connect it after checking Bridge.</li>
+      </ul>
+      <p>The installed native host and local MCP server run on demand. They require no root access, Node.js runtime, browser debugging, or Continuum cloud account.</p>
+      <p>Brave can run alongside your default browser. Setup registers the native host for Brave Stable. Chrome and Edge use their own host registration and are pending verification. Native browser acceptance is verified on desktop Linux and pending on macOS and Windows.</p>
+      <aside class="callout callout-caution">
+        <h3>Where to get the installer</h3>
+        <p>A public download has not been published. Use a trusted bundle you received, or get one from the repository’s <strong>Build install bundles</strong> workflow if you have access. Extract the outer Actions artifact to find the archive and its checksum. The commands below use version <code>0.1.0</code> as an example.</p>
+      </aside>
+      <h2 id="extract-and-install" tabindex="-1">Linux</h2>
+      <p>The Linux bundle is for <code>x86_64</code>. Run <code>uname -m</code> in your terminal to check. Open a terminal in the folder containing the archive, verify it, then extract and install it. If you already extracted the bundle, open that folder in your terminal and run <code>./install.sh</code>. A prebuilt archive needs no compiler.</p>
+      <details>
+        <summary>Verify the archive before extracting</summary>
+        <p>Download the matching <code>.sha256</code> file from the same trusted release. Place both files in the same directory. A result ending in <strong>OK</strong> means their contents match.</p>
+<div class="command"><div class="command-head">Verify the download</div><pre tabindex="0"><code>sha256sum -c continuum-0.1.0-linux-x86_64.tar.gz.sha256</code></pre></div>
+      </details>
+<div class="command"><div class="command-head">Extract and install on Linux</div><pre tabindex="0"><code>tar -xzf continuum-0.1.0-linux-x86_64.tar.gz
+cd continuum-linux-x86_64
+./install.sh</code></pre></div>
+      <h2 id="macos" tabindex="-1">macOS</h2>
+      <p>Open <strong>About This Mac</strong> in the Apple menu. Choose <code>arm64</code> for an Apple chip or <code>x86_64</code> for an Intel processor. Open Terminal in the download folder. To verify before extracting, run <code>shasum -a 256 -c</code> followed by the matching <code>.sha256</code> filename. Native macOS acceptance is pending.</p>
+<div class="command"><div class="command-head">Install on a Mac with an Apple chip</div><pre tabindex="0"><code>tar -xzf continuum-0.1.0-macos-arm64.tar.gz
+cd continuum-macos-arm64
+./install.sh</code></pre></div>
+<div class="command"><div class="command-head">Install on a Mac with an Intel processor</div><pre tabindex="0"><code>tar -xzf continuum-0.1.0-macos-x86_64.tar.gz
+cd continuum-macos-x86_64
+./install.sh</code></pre></div>
+
+      <h2 id="windows" tabindex="-1">Windows</h2>
+      <p>The Windows bundle is for x64. Check <strong>Settings → System → About → System type</strong> if you are unsure. Open PowerShell in the folder containing the ZIP. If you have the matching checksum, compare it with the <code>Hash</code> returned by <code>Get-FileHash .\continuum-0.1.0-windows-x86_64.zip -Algorithm SHA256</code> before extracting. Native Windows acceptance is pending.</p>
+<div class="command"><div class="command-head">Windows x64 · PowerShell</div><pre tabindex="0"><code>Expand-Archive .\continuum-0.1.0-windows-x86_64.zip .
+Set-Location .\continuum-windows-x86_64
+.\install.ps1</code></pre></div>
+      <p>If PowerShell blocks the script, run <code>py -3 scripts/install.py install --binary .\bin\continuum.exe</code> from the extracted folder. Substitute <code>python</code> for <code>py -3</code> if needed.</p>
+      <h2 id="load-and-register-bridge" tabindex="-1">Load and verify Bridge</h2>
+      <ol>
+        <li>In your Brave window, enter <code>brave://extensions</code> in the address bar and turn on <strong>Developer mode</strong>.</li>
+        <li>Choose <strong>Load unpacked</strong>. In the folder picker, open the exact path printed after <strong>Load unpacked extension from</strong>.</li>
+        <li>Open <strong>Continuum Bridge</strong> from the browser’s Extensions menu. Pinning it is optional. If a supported chat was already open, refresh that tab to load the controls above the composer.</li>
+      </ol>
+      <p>The installer computes the extension ID from that folder and registers it. Copying an ID is only needed when you override the managed setup with a custom installation.</p>
+      <aside class="callout callout-success">
+        <h3>Look for Connected</h3>
+        <p>The popup should show <strong>Connected</strong> even before you share a chat. That verifies Bridge can reach the local host. <a href="agents.html#verify">Verify your agent separately</a>.</p>
+      </aside>
+      <p>The installer registers the managed Bridge folder automatically. If an older install kept a custom folder and you want to move to the managed one, use <code>./install.sh install --managed-extension</code> or <code>.\install.ps1 install --managed-extension</code> and load the printed folder. This does not change the database.</p>
+      <a class="button" href="agents.html">Connect a coding agent</a>
+      <h2 id="agent-installer" tabindex="-1">Agent-assisted setup</h2>
+      <p>Open your coding agent in a trusted Continuum checkout or extracted install bundle. Paste the setup prompt below. The agent can detect your system, choose an installer, and verify the connection. Loading Bridge or signing in may require a browser action.</p>
+      <details><summary>Show the setup prompt</summary>
+      <div class="command prompt" data-copy-label="Copy setup prompt">
+        <div class="command-head">Setup prompt</div>
+        <pre tabindex="0" aria-label="Full setup prompt"><code>Install and verify Continuum for my current user. Start with the Continuum checkout or release bundle I supplied. Read docs/site/install.html and docs/site/agents.html in that source. Use the repository's supported scripts.
+
+1. Detect the OS, CPU architecture, shell, Python version, native Brave Stable installation, and the coding CLI I am currently using. If the client is unclear and multiple are installed, ask which to configure. Discover existing Continuum configuration and preserve its database. Read only settings relevant to this installation.
+2. Prefer a matching prebuilt archive from a trusted release and verify its published SHA-256 checksum before extraction. If I supplied an extracted bundle, verify the original archive when it and its checksum are available. Report any missing verification. If no matching trusted archive is available, use a trusted binary I provide or obtain my permission to build from a trusted checkout with cargo build --release --locked. Never guess a download URL or fetch an executable from an unofficial mirror.
+3. Run the documented per-user installer for the detected platform. Use install.sh on Linux or macOS, install.ps1 on Windows, or the documented Python command for a checkout or shell restriction. Install missing prerequisites only with my approval. Preserve existing settings and data.
+4. Use the installed Bridge directory printed by the installer. If supported browser controls are available and authorized, load Bridge in the intended Brave profile. Otherwise state the exact browser step needed. Registration is automatic for the managed folder. Run doctor without an ID. If an older custom registration is being kept, preserve it unless I authorize moving it to the managed folder with install --managed-extension. Check Local bridge reports Connected and compare its database identity with doctor.
+5. Register only the selected coding agent using the supported agent subcommand or that client's documented manual MCP setup. Inspect any existing Continuum entry before changing it. Preserve unrelated entries and obtain approval before replacing a conflicting entry. Confirm that the MCP server and Bridge use the same database.
+6. Verify MCP discovery and run list_projects from a fresh agent session with only synthetic test context enabled. Do not read or transmit existing private context. If the session, browser, or login cannot be verified, identify the exact remaining check. Report the chosen install method and checks actually performed.</code></pre>
+      </div>
+      </details>
+      <h2 id="build-from-source-or-install-a-custom-binary" tabindex="-1">Build from source or install a custom binary</h2>
+      <p>Run these commands from a Continuum source checkout. The source build requires Rust, Cargo, and a C compiler for bundled SQLite.</p>
+<div class="command"><div class="command-head">Linux and macOS · Build and install</div><pre tabindex="0"><code>cargo build --release --locked
+python3 scripts/install.py install</code></pre></div>
+<div class="command"><div class="command-head">Linux and macOS · Existing binary</div><pre tabindex="0"><code>python3 scripts/install.py install --binary /path/to/continuum</code></pre></div>
+<div class="command"><div class="command-head">Windows · Build and install</div><pre tabindex="0"><code>cargo build --release --locked
+py -3 scripts/install.py install</code></pre></div>
+<div class="command"><div class="command-head">Windows · Existing binary</div><pre tabindex="0"><code>py -3 scripts/install.py install --binary 'C:\path\to\continuum.exe'</code></pre></div>
+      <p>For either option, use the printed folder to <a href="#load-and-register-bridge">load and verify Bridge</a>.</p>
+    </main>
+  </div>
+  <footer>Continuum Lite · Local-first context for browser chats and coding agents</footer>
+</body>
+</html>

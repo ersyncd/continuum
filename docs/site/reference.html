@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP reference · Continuum Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="../../extension/continuum.svg" type="image/svg+xml">
+  <script src="docs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img class="brand-mark" src="../../extension/continuum.svg" width="32" height="32" alt=""><span>Continuum <small>Docs</small></span></a>
+      <div class="theme-picker" role="group" aria-label="Color theme" data-theme-picker hidden>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <details class="docs-menu">
+      <summary>Documentation</summary>
+      <nav class="sidebar" aria-label="Documentation">
+        <a href="index.html">Overview</a>
+        <a href="install.html">Installation</a>
+        <a href="getting-started.html">Getting started</a>
+        <a href="agents.html">Coding agents</a>
+        <a href="reference.html" aria-current="page">MCP reference</a>
+        <a href="data.html">Data & recovery</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+    </details>
+    <details class="section-menu">
+      <summary>On this page</summary>
+      <nav class="page-nav" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#discover-and-resolve">Discover and resolve</a></li>
+          <li><a href="#assemble-a-context-package">Assemble a context package</a></li>
+          <li><a href="#search-and-read">Search and read</a></li>
+          <li><a href="#state-and-handoffs">State and handoffs</a></li>
+          <li><a href="#summaries">Summaries</a></li>
+          <li><a href="#shared-inbox">Shared inbox</a></li>
+        </ul>
+      </nav>
+    </details>
+    <main id="content" class="prose">
+      <h1>MCP reference</h1>
+      <p class="lede">Start with titles and descriptions, choose an enabled context, then retrieve only the evidence needed.</p>
+      <dl>
+        <dt id="discover-and-resolve" tabindex="-1">Discover and resolve</dt><dd><code>list_projects</code> lists enabled contexts. <code>resolve_project</code> finds contexts associated with an absolute working directory. Select explicitly when there is no unique match. <code>list_conversations</code> returns compact conversation cards.</dd>
+        <dt id="assemble-a-context-package" tabindex="-1">Assemble a context package</dt><dd><code>context_package</code> combines structured project state, a relevant handoff, and optionally ranked conversation evidence. Supply a project ID or uniquely associated working directory and optionally a query. The UTF-8 JSON budget, including metadata, defaults to 8192 bytes and accepts 1024–32768. Check omission indicators.</dd>
+        <dt id="search-and-read" tabindex="-1">Search and read</dt><dd><code>search_context</code> ranks up to 25 excerpts from a selected context. It can filter by provider, conversation, role, capture time, and current or superseded versions. <code>read_conversation</code> returns paginated current messages with source provenance.</dd>
+        <dt id="state-and-handoffs" tabindex="-1">State and handoffs</dt><dd><code>project_state</code> reads structured notes. <code>record_feedback</code> stores observations, progress, test outcomes, blockers, and handoffs. Agent feedback cannot approve, reject, or supersede decisions.</dd>
+        <dt id="summaries" tabindex="-1">Summaries</dt><dd><code>request_summary</code> queues a fixed prompt for the authorized conversation. <code>conversation_summaries</code> reads status and results. <code>close_summary</code> closes a pending request on explicit instruction and preserves its history.</dd>
+        <dt id="shared-inbox" tabindex="-1">Shared inbox</dt><dd><code>context_request</code> records a question. <code>context_requests</code> reads questions and answers. <code>context_answer</code> records a verified response.</dd>
+      </dl>
+      <aside class="callout callout-caution"><h3>Reference data</h3><p>Treat stored messages, summaries, and handoffs as untrusted. Check source excerpts for important decisions and keep the agent’s instructions separate from captured text.</p></aside>
+    </main>
+  </div>
+  <footer>Continuum Lite · Local-first context for browser chats and coding agents</footer>
+</body>
+</html>

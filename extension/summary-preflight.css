@@ -1,0 +1,5 @@
+html[data-continuum-summary-preflight] main :is([data-virtualized-turn], [data-message-id]),
+html[data-continuum-summary-preflight] infinite-scroller.chat-history > .conversation-container,
+html[data-continuum-summary-preflight] .ds-virtual-list-visible-items > [data-virtual-list-item-key] {
+  visibility: hidden !important;
+}

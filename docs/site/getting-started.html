@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started · Continuum Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="../../extension/continuum.svg" type="image/svg+xml">
+  <script src="docs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img class="brand-mark" src="../../extension/continuum.svg" width="32" height="32" alt=""><span>Continuum <small>Docs</small></span></a>
+      <div class="theme-picker" role="group" aria-label="Color theme" data-theme-picker hidden>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <details class="docs-menu">
+      <summary>Documentation</summary>
+      <nav class="sidebar" aria-label="Documentation">
+        <a href="index.html">Overview</a>
+        <a href="install.html">Installation</a>
+        <a href="getting-started.html" aria-current="page">Getting started</a>
+        <a href="agents.html">Coding agents</a>
+        <a href="reference.html">MCP reference</a>
+        <a href="data.html">Data & recovery</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+    </details>
+    <details class="section-menu">
+      <summary>On this page</summary>
+      <nav class="page-nav" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#first-context">Share a test chat</a></li>
+          <li><a href="#get-updates-and-summaries">Get updates and summaries</a></li>
+          <li><a href="#return-an-execution-handoff">Return an execution handoff</a></li>
+        </ul>
+      </nav>
+    </details>
+    <main id="content" class="prose">
+      <h1>Share your first chat</h1>
+      <p class="lede">Share a harmless conversation and ask your coding agent to find one specific detail.</p>
+      <p>First <a href="install.html">install Bridge</a> and <a href="agents.html">connect a coding agent</a>.</p>
+      <h2 id="first-context" tabindex="-1">Share a test chat</h2>
+      <p>Start a new chat in ChatGPT, Gemini, or DeepSeek. Send this sample message, or use your own non-sensitive example.</p>
+<div class="command"><div class="command-head">Sample chat message</div><pre tabindex="0"><code>For my demo, the welcome screen must say Hello, Orbit. Restate that requirement in one sentence.</code></pre></div>
+      <ol>
+        <li>Click <strong>Start</strong> in the Continuum panel above the composer. Bridge creates or reuses a context and syncs supported rendered messages.</li>
+        <li>Open the toolbar popup. Find the conversation under <strong>Shared contexts</strong>. Keep it <strong>On</strong> and optionally rename it using the pencil icon.</li>
+        <li>In the coding agent, discover the context by title, select its ID, and ask for just the relevant evidence.</li>
+      </ol>
+<div class="command"><div class="command-head">Agent prompt</div><pre tabindex="0"><code>Use Continuum. List enabled context titles and IDs. From my selected context, retrieve the requirement about the welcome screen. Include source references.</code></pre></div>
+      <aside class="callout callout-success">
+        <h3>Check the answer</h3>
+        <p>The answer should cite the selected chat and include <strong>Hello, Orbit</strong>. The agent can see saved content from enabled contexts only.</p>
+      </aside>
+      <h2 id="get-updates-and-summaries" tabindex="-1">Get updates and summaries</h2>
+      <dl>
+        <dt>Stop sharing in the chat</dt><dd>Pauses new updates. Already saved content stays available while the shared context is On.</dd>
+        <dt>Turn a saved context Off</dt><dd>Revokes new agent access to that saved context. Previously retrieved copies remain with their recipients.</dd>
+      </dl>
+      <p>Enable <strong>Allow coding agents</strong> in the chat’s settings only if you want Bridge to submit the fixed summary prompt there. Keep the chat open with an empty draft. For Gemini, select its tab so the queued summary can start.</p>
+      <p>For a specific missing detail, the agent can record a question in the shared inbox. The question remains in Continuum until answered. The browser’s supported ChatGPT draft workflow lets you review and send the question yourself. A summary request and an inbox question are separate operations.</p>
+      <h2 id="return-an-execution-handoff" tabindex="-1">Return an execution handoff</h2>
+      <p>Ask your coding agent to record the change, tests it actually ran, remaining work, and blockers in the selected context. A later agent can retrieve the handoff using <code>project_state</code> or <code>context_package</code>.</p>
+      <p><a href="reference.html">Explore the MCP tools</a>.</p>
+    </main>
+  </div>
+  <footer>Continuum Lite · Local-first context for browser chats and coding agents</footer>
+</body>
+</html>
