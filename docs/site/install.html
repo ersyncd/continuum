@@ -57,15 +57,16 @@
       </ol>
       <h2 id="prerequisites" tabindex="-1">Prerequisites</h2>
       <ul>
-        <li>The archive for your OS and CPU, and Python 3.9 or newer for setup. Linux also requires a compatible glibc installation.</li>
+        <li>The archive for your OS and CPU, and <a href="https://www.python.org/downloads/">Python 3.9 or newer</a> for setup. On Linux the bundle requires glibc 2.35 or later.</li>
         <li>The regular desktop edition of Brave Stable and a chat in ChatGPT, Gemini, or DeepSeek.</li>
         <li>One coding agent you already use, such as Codex, Grok Build, or OpenCode. You can connect it after checking Bridge.</li>
       </ul>
       <p>The installed native host and local MCP server run on demand. They require no root access, Node.js runtime, browser debugging, or Continuum cloud account.</p>
-      <p>Brave can run alongside your default browser. Setup registers the native host for Brave Stable. Chrome and Edge use their own host registration and are pending verification. Native browser acceptance is verified on desktop Linux and pending on macOS and Windows.</p>
-      <aside class="callout callout-caution">
-        <h3>Where to get the installer</h3>
-        <p>A public download has not been published. Use a trusted bundle you received, or get one from the repository’s <strong>Build install bundles</strong> workflow if you have access. Extract the outer Actions artifact to find the archive and its checksum. The commands below use version <code>0.1.0</code> as an example.</p>
+      <p>Brave can run alongside your default browser. Setup registers the native host for Brave Stable. End-to-end browser acceptance on macOS and Windows is pending.</p>
+      <aside class="callout">
+        <h3>Get the prebuilt installer</h3>
+        <p>Sign in to GitHub with Continuum repository access. Open <a href="https://github.com/ersyncd/continuum/releases">Continuum Releases</a> and choose the archive for your system from <strong>Assets</strong>. Use the Windows ZIP or the Linux and macOS <code>.tar.gz</code>. The matching <code>.sha256</code> file lets you check that the download matches the release.</p>
+        <p>Already have saved context on another computer? <a href="data.html#move-to-another-computer">Bring a backup into your first install</a>.</p>
       </aside>
       <h2 id="extract-and-install" tabindex="-1">Linux</h2>
       <p>The Linux bundle is for <code>x86_64</code>. Run <code>uname -m</code> in your terminal to check. Open a terminal in the folder containing the archive, verify it, then extract and install it. If you already extracted the bundle, open that folder in your terminal and run <code>./install.sh</code>. A prebuilt archive needs no compiler.</p>
@@ -78,7 +79,7 @@
 cd continuum-linux-x86_64
 ./install.sh</code></pre></div>
       <h2 id="macos" tabindex="-1">macOS</h2>
-      <p>Open <strong>About This Mac</strong> in the Apple menu. Choose <code>arm64</code> for an Apple chip or <code>x86_64</code> for an Intel processor. Open Terminal in the download folder. To verify before extracting, run <code>shasum -a 256 -c</code> followed by the matching <code>.sha256</code> filename. Native macOS acceptance is pending.</p>
+      <p>Open <strong>About This Mac</strong> in the Apple menu. Choose <code>arm64</code> for an Apple chip or <code>x86_64</code> for an Intel processor. Open Terminal in the download folder. To verify before extracting, run <code>shasum -a 256 -c</code> followed by the matching <code>.sha256</code> filename.</p>
 <div class="command"><div class="command-head">Install on a Mac with an Apple chip</div><pre tabindex="0"><code>tar -xzf continuum-0.1.0-macos-arm64.tar.gz
 cd continuum-macos-arm64
 ./install.sh</code></pre></div>
@@ -87,11 +88,12 @@ cd continuum-macos-x86_64
 ./install.sh</code></pre></div>
 
       <h2 id="windows" tabindex="-1">Windows</h2>
-      <p>The Windows bundle is for x64. Check <strong>Settings → System → About → System type</strong> if you are unsure. Open PowerShell in the folder containing the ZIP. If you have the matching checksum, compare it with the <code>Hash</code> returned by <code>Get-FileHash .\continuum-0.1.0-windows-x86_64.zip -Algorithm SHA256</code> before extracting. Native Windows acceptance is pending.</p>
+      <p>Under <strong>Settings → System → About → System type</strong>, confirm Windows says <strong>x64-based processor</strong>. Download the Windows ZIP. In File Explorer, open the folder with the ZIP, type <code>powershell</code> in the address bar, and press Enter. If you also downloaded the checksum, compare it with the <code>Hash</code> from <code>Get-FileHash .\continuum-0.1.0-windows-x86_64.zip -Algorithm SHA256</code>.</p>
 <div class="command"><div class="command-head">Windows x64 · PowerShell</div><pre tabindex="0"><code>Expand-Archive .\continuum-0.1.0-windows-x86_64.zip .
 Set-Location .\continuum-windows-x86_64
 .\install.ps1</code></pre></div>
-      <p>If PowerShell blocks the script, run <code>py -3 scripts/install.py install --binary .\bin\continuum.exe</code> from the extracted folder. Substitute <code>python</code> for <code>py -3</code> if needed.</p>
+      <p>If PowerShell blocks the script, run the same installer through Python from the extracted folder. If <code>py</code> is unavailable and Python is on your PATH, use <code>python</code> in place of <code>py -3</code>.</p>
+<div class="command"><div class="command-head">Windows x64 · Python fallback</div><pre tabindex="0"><code>py -3 scripts/install.py install --binary .\bin\continuum.exe</code></pre></div>
       <h2 id="load-and-register-bridge" tabindex="-1">Load and verify Bridge</h2>
       <ol>
         <li>In your Brave window, enter <code>brave://extensions</code> in the address bar and turn on <strong>Developer mode</strong>.</li>
