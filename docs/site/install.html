@@ -38,6 +38,7 @@
         <p>On this page</p>
         <ul>
           <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#download">Downloads</a></li>
           <li><a href="#extract-and-install">Linux</a></li>
           <li><a href="#macos">macOS</a></li>
           <li><a href="#windows">Windows</a></li>
@@ -63,17 +64,54 @@
       </ul>
       <p>The installed native host and local MCP server run on demand. They require no root access, Node.js runtime, browser debugging, or Continuum cloud account.</p>
       <p>Brave can run alongside your default browser. Setup registers the native host for Brave Stable. End-to-end browser acceptance on macOS and Windows is pending.</p>
-      <aside class="callout">
-        <h3 id="download">Download Continuum v0.1.0 prerelease</h3>
-        <p>Choose your operating system and processor. The prebuilt installer is available without a GitHub account.</p>
-        <ul>
-          <li><a href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-windows-x86_64.zip?download=1">Download for Windows x64</a> · <a href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-windows-x86_64.zip.sha256" aria-label="SHA-256 checksum for Windows x64">SHA-256</a></li>
-          <li><a href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-linux-x86_64.tar.gz?download=1">Download for Linux x64</a> · <a href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-linux-x86_64.tar.gz.sha256" aria-label="SHA-256 checksum for Linux x64">SHA-256</a></li>
-          <li><a href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-macos-arm64.tar.gz?download=1">Download for macOS Apple silicon</a> · <a href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-macos-arm64.tar.gz.sha256" aria-label="SHA-256 checksum for macOS Apple silicon">SHA-256</a></li>
-          <li><a href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-macos-x86_64.tar.gz?download=1">Download for macOS Intel</a> · <a href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-macos-x86_64.tar.gz.sha256" aria-label="SHA-256 checksum for macOS Intel">SHA-256</a></li>
-        </ul>
-        <p>Already have saved context on another computer? <a href="data.html#move-to-another-computer">Bring a backup into your first install</a>.</p>
-      </aside>
+      <section class="download-picker" aria-labelledby="download">
+        <h2 id="download" tabindex="-1">Download Continuum</h2>
+        <p>v0.1.0 prerelease · Choose your operating system.</p>
+        <details class="download-option" name="download-os">
+          <summary>
+            <svg class="download-os-logo" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M2 3h9v9H2zm11 0h9v9h-9zM2 14h9v9H2zm11 0h9v9h-9z"/></svg>
+            <span>Windows<small>x64 · ZIP</small></span>
+          </summary>
+          <div class="download-files">
+            <div class="download-file">
+              <a class="button" href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-windows-x86_64.zip?download=1">Download for Windows x64</a>
+              <a class="download-checksum" href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-windows-x86_64.zip.sha256" aria-label="SHA-256 checksum for Windows x64">SHA-256</a>
+            </div>
+            <a class="download-guide" href="#windows">Windows setup steps</a>
+          </div>
+        </details>
+        <details class="download-option" name="download-os">
+          <summary>
+            <svg class="download-os-logo" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M16 2c-2.1.2-4 2-3.9 4.2 2.1 0 4.1-2 3.9-4.2Zm4 15c-1.5-.7-2.5-2.2-2.5-4s.9-3.2 2.2-4c-.8-1.2-2.2-2-3.8-2-1.6 0-2.5.7-3.8.7-1.3 0-2.2-.7-3.6-.7C5.4 7 3 9.7 3 13.1 3 17.2 6.1 22 8.5 22c1.1 0 2-.7 3.6-.7s2.4.7 3.6.7c1.7 0 3.6-2.6 4.3-5Z"/></svg>
+            <span>macOS<small>Apple silicon or Intel · TAR.GZ</small></span>
+          </summary>
+          <div class="download-files">
+            <div class="download-file">
+              <a class="button" href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-macos-arm64.tar.gz?download=1">Download for macOS Apple silicon</a>
+              <a class="download-checksum" href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-macos-arm64.tar.gz.sha256" aria-label="SHA-256 checksum for macOS Apple silicon">SHA-256</a>
+            </div>
+            <div class="download-file">
+              <a class="button" href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-macos-x86_64.tar.gz?download=1">Download for macOS Intel</a>
+              <a class="download-checksum" href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-macos-x86_64.tar.gz.sha256" aria-label="SHA-256 checksum for macOS Intel">SHA-256</a>
+            </div>
+            <a class="download-guide" href="#macos">macOS setup steps</a>
+          </div>
+        </details>
+        <details class="download-option" name="download-os">
+          <summary>
+            <svg class="download-os-logo" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M12 2c-3.1 0-4.5 2.5-4.5 5.4v1.5C6 10.8 4.5 13.4 4.5 16c0 1 .2 2 .7 2.8L3 20.5a.8.8 0 0 0 .5 1.5H9l1-1h4l1 1h5.5a.8.8 0 0 0 .5-1.5l-2.2-1.7c.5-.8.7-1.8.7-2.8 0-2.6-1.5-5.2-3-7.1V7.4C16.5 4.5 15.1 2 12 2Zm-1.7 4.5a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Zm3.4 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6ZM12 10c2.7 0 4.8 2.8 4.8 6 0 2-2 3.3-4.8 3.3S7.2 18 7.2 16c0-3.2 2.1-6 4.8-6Z"/></svg>
+            <span>Linux<small>x64 · TAR.GZ</small></span>
+          </summary>
+          <div class="download-files">
+            <div class="download-file">
+              <a class="button" href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-linux-x86_64.tar.gz?download=1">Download for Linux x64</a>
+              <a class="download-checksum" href="https://uz6xc7iftwjakqjj.public.blob.vercel-storage.com/releases/v0.1.0/continuum-0.1.0-linux-x86_64.tar.gz.sha256" aria-label="SHA-256 checksum for Linux x64">SHA-256</a>
+            </div>
+            <a class="download-guide" href="#extract-and-install">Linux setup steps</a>
+          </div>
+        </details>
+        <p><a href="data.html#move-to-another-computer">Bring a backup into your first install</a>.</p>
+      </section>
       <h2 id="extract-and-install" tabindex="-1">Linux</h2>
       <p>The Linux bundle is for <code>x86_64</code>. Run <code>uname -m</code> in your terminal to check. Open a terminal in the folder containing the archive, verify it, then extract and install it. If you already extracted the bundle, open that folder in your terminal and run <code>./install.sh</code>. A prebuilt archive needs no compiler.</p>
       <details>

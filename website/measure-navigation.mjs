@@ -220,6 +220,28 @@ async function checkNavigation() {
   })()`), 'Highlighting must preserve every installation snippet');
   await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 760, deviceScaleFactor: 1, mobile: true });
   await checkSnippetLayout();
+  await evaluate(`document.querySelector('.download-option summary').focus()`);
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await evaluate(`new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))`);
+  assert.equal(await evaluate(`document.querySelector('.download-option[open] .download-file .button')?.textContent`),
+    'Download for Windows x64', 'The platform picker must open from the keyboard');
+  assert.deepEqual(await evaluate(`(() => {
+    const options = [...document.querySelectorAll('.download-option')];
+    options[1].querySelector('summary').click();
+    return {
+      openPanels: options.filter(option => option.open).length,
+      targets: [...options[1].querySelectorAll('.download-file .button')].map(link => link.textContent),
+      checksums: options[1].querySelectorAll('.download-checksum').length,
+      fits: document.documentElement.scrollWidth <= innerWidth
+    };
+  })()`), {
+    openPanels: 1,
+    targets: ['Download for macOS Apple silicon', 'Download for macOS Intel'],
+    checksums: 2,
+    fits: true
+  }, 'Platform options must remain usable on a narrow screen');
+
   assert.ok(await evaluate(`(async () => {
     const block = document.querySelector('.command.prompt');
     block.querySelector('.copy-actions button').click();
