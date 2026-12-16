@@ -18,6 +18,38 @@
   document.documentElement.dataset.shellPreference = state.shell;
 
   const wiredChoices = new WeakSet();
+  const shellLanguages = new Set(['shell', 'bash', 'zsh', 'fish', 'powershell']);
+  const shellKeywords = new Set([
+    'case', 'do', 'done', 'else', 'elif', 'end', 'esac', 'fi', 'for', 'function', 'if', 'in',
+    'return', 'set', 'switch', 'then', 'while'
+  ]);
+  const shellTokens = /(?<comment>(?<!\S)#[^\r\n]*)|(?<string>'[^'\r\n]*'|"(?:[^"\\\x60\r\n]|[\\\x60][^\r\n])*")|(?<variable>\$\{[^}\r\n]+\}|\$[\w]+(?::[\w]+)?)|(?<option>(?<!\S)--?[A-Za-z0-9][\w-]*)|(?<word>[\w./\\-]+)|(?<operator>[|&=<>;]+)/g;
+
+  function highlightShell(code) {
+    if (!shellLanguages.has(code.dataset.language)) return;
+    const source = code.textContent;
+    const markup = document.createDocumentFragment();
+    let offset = 0;
+    for (const match of source.matchAll(shellTokens)) {
+      const [value] = match;
+      let kind = Object.keys(match.groups).find(key => match.groups[key] !== undefined);
+      if (kind === 'word') {
+        const leading = source.slice(source.lastIndexOf('\n', match.index - 1) + 1, match.index);
+        if (shellKeywords.has(value)) kind = 'keyword';
+        else if (!leading.trim() && source[match.index + value.length] !== '=') kind = 'command';
+        else continue;
+      }
+      markup.append(source.slice(offset, match.index));
+      const token = document.createElement('span');
+      token.className = `syntax-${kind}`;
+      token.textContent = value;
+      markup.append(token);
+      offset = match.index + value.length;
+    }
+    if (offset === 0) return;
+    markup.append(source.slice(offset));
+    code.replaceChildren(markup);
+  }
 
   function renderPreferences() {
     document.documentElement.dataset.theme = state.theme;
@@ -84,6 +116,7 @@
       const heading = block.querySelector('.command-head');
       if (!heading || heading.querySelector('.copy-actions')) continue;
       const code = block.querySelector('code');
+      highlightShell(code);
       const button = document.createElement('button');
       const actions = document.createElement('div');
       const status = document.createElement('span');

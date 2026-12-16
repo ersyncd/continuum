@@ -1,10 +1,10 @@
 <script>
   import { afterNavigate } from '$app/navigation';
-  import { asset } from '$app/paths';
   import { page } from '$app/state';
   import { pages, pageUrl } from '#lib/pages.js';
   import './utilities.css';
   import docsScript from '../../../docs/site/docs.js?url&no-inline';
+  import brandMark from '../../../extension/continuum.svg?url&inline';
   let { children } = $props();
   const slug = $derived(page.data.document?.slug);
 
@@ -22,7 +22,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href={pageUrl('index')}>
-      <img class="brand-mark shrink-0" src={asset('/continuum.svg')} width="32" height="32" alt="">
+      <img class="brand-mark shrink-0" src={brandMark} width="32" height="32" alt="">
       <span>Continuum <small>Docs</small></span>
     </a>
     <div class="flex items-center gap-3">

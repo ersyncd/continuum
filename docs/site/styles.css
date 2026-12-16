@@ -223,11 +223,17 @@ summary::-webkit-details-marker { display: none; }
 summary::before { content: '+'; display: inline-block; width: 1.1rem; }
 details[open] > summary::before { content: '−'; }
 pre {
-  margin: 0; padding: .95rem 1rem; overflow: auto; overscroll-behavior-inline: contain;
+  margin: 0; padding: .95rem 1rem; white-space: pre; overflow: auto; overscroll-behavior-inline: contain;
   scrollbar-width: thin; scrollbar-color: #8296b9 #202c42;
 }
 pre code { overflow-wrap: normal; }
-.prompt pre { max-block-size: 14rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre:has(> code[data-language="plaintext"]) { max-block-size: 14rem; white-space: pre-wrap; }
+pre > code[data-language="plaintext"] { overflow-wrap: anywhere; }
+pre .syntax-command, pre .syntax-keyword { color: #a6c8ff; }
+pre .syntax-option, pre .syntax-operator { color: #c8b7ff; }
+pre .syntax-string { color: #a0e4c4; }
+pre .syntax-variable { color: #ffd29e; }
+pre .syntax-comment { color: #9fadc5; }
 pre:focus-visible { outline: 2px solid #bac1ff; outline-offset: -3px; }
 dl { margin: 1.25rem 0; }
 dt { font-weight: 750; }

@@ -1,5 +1,19 @@
 # Project state
 
+## Documentation snippets and release data
+
+The local production build and disposable Brave checks passed for wrapped, vertically scrollable plaintext and horizontally scrollable, highlighted shell snippets. The checks compared all installation snippets with the prerendered text, copied the full setup prompt, and verified hosted and offline layout at 320 CSS pixels. CSS keeps wrapping and command scrolling available when JavaScript is disabled. Highlighting covers the shell languages currently used by the docs. The shared deferred script is 2,120 bytes with Brotli.
+
+The [roadmap](ROADMAP.md#documentation-data) inventories duplicated release, installer, compatibility, MCP, and navigation data. It specifies generated release metadata, versioned URLs and offline snapshots, and drift checks. Release selection and generation are pending. AGENTS.md now requires the drift audit when changing the corresponding sources.
+
+## Documentation performance follow-up
+
+On the public deployment of `a5df474`, two 12-sample runs from the development workstation reached Vercel's Singapore edge using headless Brave (Chromium 158). With the browser cache empty, Overview first contentful paint was 288/556 ms and 392/1,812 ms (p50/p95). With the cache primed, the second run recorded 164/200 ms and 600 transferred bytes versus 55,854 bytes cold. Install and Coding agents click-to-visible times in that run were 210/407 ms and 198/315 ms. MCP reference after hover preload was 52/67 ms, excluding the preload itself. These are workstation measurements, not visitor telemetry. Production HTML and all seven route-data files returned 304 on matching ETags, and fingerprinted assets passed the one-year immutable cache check. One earlier batch had a transient fetch error on Overview and the rerun passed.
+
+In the local Brotli test with 150 ms simulated latency and 12 samples per build, the split router required 19 requests and was ready at 1,251/1,275 ms. The single bundle required six requests and was ready at 758/822 ms. Generated-code mapping attributed about 104 KB of the 116 KB uncompressed router to Svelte, SvelteKit and devalue. The deferred controls script was 1,613 bytes with Brotli, and custom minification saved only 377 bytes in an isolated trial. Keep the single bundle and shared controls so Clipboard activation stays immediate.
+
+Inlining the existing 344-byte SVG mark reserves its 32 × 32 display size. The same local test measured five requests on first entry and one on a cached revisit, down from six and two. Cached revisit load-event time went from 336/342 ms to 192/199 ms. The first visit transferred 77 more encoded bytes, and warm navigation remained comparable. Browser checks and the production build passed locally.
+
 ## Documentation navigation performance
 
 The hosted site serves prerendered HTML and uses a persistent SvelteKit layout for client navigation. The header, sidebar, and footer stay mounted while the article changes. Sidebar links and the Overview install action preload route data on hover or tap. The build shares one stylesheet and one router bundle, prioritizes CSS at startup, defers documentation controls, and assigns immutable caching to fingerprinted assets. A small inline script restores display preferences before paint. Offline HTML and hosted navigation without JavaScript remain usable.
@@ -13,7 +27,7 @@ Local comparison against the optimized static build with full-document navigatio
 | Installation → Coding agents, click to visible article | 397.5 / 398.2 | 207.6 / 231.8 |
 | Coding agents → MCP reference, after hover preload | — | 52.6 / 66.7 |
 
-Warm navigation reduced p95 click-to-visible latency by 39% for Installation and 42% for Coding agents. The hover result excludes preload time and bytes. With an empty cache, Overview transferred 47,616 encoded bytes versus 7,425 for the static baseline. The client router was ready at 771 / 940 ms. Local HTTP and browser checks passed for the seven routes, route data, mobile navigation, Back and Forward, section anchors, persisted theme and shell, clipboard copying, direct access without JavaScript, and offline preferences. Public Vercel performance for this build remains unmeasured. See [reproduction commands](INTEGRATION_TEST.md#navigation-performance).
+Warm navigation reduced p95 click-to-visible latency by 39% for Installation and 42% for Coding agents. The hover result excludes preload time and bytes. With an empty cache, Overview transferred 47,616 encoded bytes versus 7,425 for the static baseline. The client router was ready at 771 / 940 ms. Local HTTP and browser checks passed for the seven routes, route data, mobile navigation, Back and Forward, section anchors, persisted theme and shell, clipboard copying, direct access without JavaScript, and offline preferences. See [reproduction commands](INTEGRATION_TEST.md#navigation-performance).
 
 ## Production documentation audit
 

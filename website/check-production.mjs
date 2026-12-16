@@ -20,7 +20,8 @@ async function read(pathname, type) {
     const file = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
     return readFile(new URL(file.slice(1), build), 'utf8');
   }
-  const response = await fetch(new URL(pathname, origin), { signal: AbortSignal.timeout(15000) });
+  const url = new URL(pathname, origin);
+  const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
   assert.equal(response.status, 200, `${pathname} HTTP status`);
   const contentType = response.headers.get('content-type') ?? '';
   assert.ok(type.test(contentType), `${pathname} unexpected Content-Type: ${contentType}`);
@@ -28,6 +29,16 @@ async function read(pathname, type) {
     const cache = response.headers.get('cache-control') ?? '';
     assert.match(cache, /\bmax-age=31536000\b/);
     assert.match(cache, /\bimmutable\b/);
+  } else if (pages.has(pathname) || pathname.endsWith('/__data.json')) {
+    const cache = response.headers.get('cache-control') ?? '';
+    assert.match(cache, /\bmax-age=0\b/);
+    assert.match(cache, /\bmust-revalidate\b/);
+    const etag = response.headers.get('etag');
+    assert.ok(etag, `${pathname} requires an ETag for revalidation`);
+    const cached = await fetch(url, {
+      headers: { 'If-None-Match': etag }, signal: AbortSignal.timeout(15000)
+    });
+    assert.equal(cached.status, 304, `${pathname} conditional request`);
   }
   return response.text();
 }
@@ -70,6 +81,11 @@ const assetChecks = new Map();
 for (const page of pages.keys()) {
   const body = bodies.get(page);
   if (!body) continue;
+  for (const [block] of body.matchAll(/<pre\b[^>]*>\s*<code\b[^>]*>/g)) {
+    if (!/\bdata-language="(?:plaintext|shell|bash|zsh|fish|powershell)"/.test(block)) {
+      failures.push(`${page} has a code block without a supported language label`);
+    }
+  }
   const pageUrl = new URL(page, origin);
   const links = [...body.matchAll(/\bhref="([^"]+)"/g)].map(([, href]) => new URL(href, pageUrl));
   for (const path of pages.keys()) {

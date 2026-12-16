@@ -121,7 +121,7 @@ async function waitFor(path, before) {
           retained: Number(soft && window.benchChrome?.every(node => node.isConnected))
         } : { ttfb: nav.responseStart, fcp: fcp.startTime, load: nav.loadEventEnd,
           ready: router?.startTime ?? nav.loadEventEnd }),
-        transfers: resources.length + Number(!soft),
+        transfers: resources.length + Number(!soft && nav.transferSize > 0),
         bytes: (soft ? 0 : nav.transferSize) + resources.reduce((total, item) => total + item.transferSize, 0)
       };
     })()`).catch((error) => {
@@ -175,6 +175,11 @@ async function click(path, prepare = false) {
 async function checkNavigation() {
   assert.equal(await evaluate(`document.querySelector('.sidebar a[aria-current="page"]')?.pathname`), '/agents/');
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.header-inner .items-center')).display`), 'flex');
+  assert.deepEqual(await evaluate(`(async () => {
+    const mark = document.querySelector('.brand-mark');
+    await mark.decode();
+    return [mark.width, mark.height];
+  })()`), [32, 32], 'The header icon must reserve its visible size');
   const section = await evaluate(`(() => {
     const link = document.querySelector('.page-nav a');
     link.click();
@@ -185,6 +190,8 @@ async function checkNavigation() {
     document.querySelector('.page-nav a[aria-current="location"]')?.hash === location.hash`));
   await evaluate(`document.querySelector('[data-theme-choice="dark"]').click()`);
   await evaluate(`document.querySelector('[data-shell-choice="fish"]').click()`);
+  assert.ok(await evaluate(`['bash', 'zsh', 'fish', 'powershell'].every(language =>
+    document.querySelector('code[data-language="' + language + '"] span[class^="syntax-"]'))`));
   if (process.env.REQUIRE_PERSISTENT === '1') {
     await evaluate('history.back()');
     await waitFor('/agents/');
@@ -203,6 +210,22 @@ async function checkNavigation() {
   })()`), true, 'Copy must write the selected command');
   assert.equal(await evaluate(`[...document.querySelectorAll('.command-head')].every(
     heading => heading.querySelectorAll('.copy-actions').length === 1)`), true);
+  assert.ok(await evaluate(`(async () => {
+    const html = await (await fetch('/install/')).text();
+    const source = new DOMParser().parseFromString(html, 'text/html');
+    const original = source.querySelectorAll('main pre code');
+    const live = [...document.querySelectorAll('main pre code')];
+    return live.length > 0 && live.length === original.length &&
+      live.every((code, index) => code.textContent === original[index].textContent);
+  })()`), 'Highlighting must preserve every installation snippet');
+  await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 760, deviceScaleFactor: 1, mobile: true });
+  await checkSnippetLayout();
+  assert.ok(await evaluate(`(async () => {
+    const block = document.querySelector('.command.prompt');
+    block.querySelector('.copy-actions button').click();
+    return await navigator.clipboard.readText() === block.querySelector('code').textContent;
+  })()`), 'Copy must include the entire scrollable prompt');
+  await send('Emulation.clearDeviceMetricsOverride');
   await followSidebar('/agents/');
   assert.ok(await evaluate(`document.documentElement.dataset.shellPreference === 'fish' &&
     document.querySelector('[data-shell-choice="fish"]').getAttribute('aria-pressed') === 'true'`));
@@ -213,11 +236,30 @@ async function checkNavigation() {
     .some(link => link.pathname === '/getting-started/')`));
 }
 
+async function checkSnippetLayout() {
+  assert.deepEqual(await evaluate(`(() => {
+    const prompt = document.querySelector('pre:has(code[data-language="plaintext"])');
+    const code = document.querySelector('pre:has(code[data-language="powershell"] .syntax-option)');
+    const option = code.querySelector('.syntax-option');
+    const highlighted = getComputedStyle(option).color !== getComputedStyle(option.parentElement).color;
+    prompt.scrollTop = 20;
+    code.scrollLeft = 20;
+    return {
+      plain: !prompt.querySelector('code span') && getComputedStyle(prompt).whiteSpace === 'pre-wrap',
+      vertical: prompt.scrollTop > 0 && prompt.scrollWidth === prompt.clientWidth,
+      horizontal: getComputedStyle(code).whiteSpace === 'pre' && code.scrollLeft > 0,
+      highlighted,
+      pageFits: document.documentElement.scrollWidth === innerWidth
+    };
+  })()`), { plain: true, vertical: true, horizontal: true, highlighted: true, pageFits: true });
+}
+
 async function checkReadingFallbacks() {
   await send('Emulation.setScriptExecutionDisabled', { value: true });
-  await send('Page.navigate', { url: origin + '/reference/' });
-  await waitForCondition(`location.pathname === '/reference/' && Boolean(document.querySelector('main h1')?.textContent)
-    && Boolean(document.querySelector('main code'))`, 'Direct entry must work with JavaScript disabled');
+  await send('Page.navigate', { url: origin + '/install/' });
+  await waitForCondition(`location.pathname === '/install/' && Boolean(document.querySelector('main h1')?.textContent)
+    && getComputedStyle(document.querySelector('.command.prompt pre')).whiteSpace === 'pre-wrap'`,
+    'Direct entry and prompt wrapping must work with JavaScript disabled');
   await send('Emulation.setScriptExecutionDisabled', { value: false });
 
   const offline = new URL('../docs/site/agents.html', import.meta.url);
@@ -230,6 +272,8 @@ async function checkReadingFallbacks() {
   await waitForCondition(`location.protocol === 'file:' && location.pathname.endsWith('/install.html') &&
     document.documentElement.dataset.shellPreference === 'fish' && Boolean(document.querySelector('.copy-actions button'))`,
     'Offline navigation lost the shell preference or copy controls');
+  await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 760, deviceScaleFactor: 1, mobile: true });
+  await checkSnippetLayout();
 }
 
 async function followSidebar(path) {
@@ -266,7 +310,7 @@ try {
     });
   }
   const requirePersistent = process.env.REQUIRE_PERSISTENT === '1';
-  const flows = { coldOverview: [], warmInstall: [], warmAgents: [] };
+  const flows = { coldOverview: [], warmOverview: [], warmInstall: [], warmAgents: [] };
   if (requirePersistent) flows.hoveredReference = [];
   for (let index = 0; index < samples; index += 1) {
     await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
@@ -277,14 +321,17 @@ try {
     flows.warmInstall.push(await click('/install/'));
     flows.warmAgents.push(await click('/agents/'));
     if (requirePersistent) flows.hoveredReference.push(await click('/reference/', true));
+    await send('Page.navigate', { url: 'about:blank' });
+    await send('Page.navigate', { url: `${origin}/` });
+    flows.warmOverview.push(await waitFor('/'));
   }
   if (requirePersistent) {
     for (const row of [...flows.warmInstall, ...flows.warmAgents, ...flows.hoveredReference]) {
       assert.equal(row.soft, 1, 'Navigation must retain the original document');
       assert.equal(row.retained, 1, 'Navigation must retain the header and sidebar nodes');
     }
-    await click('/agents/');
   }
+  await click('/agents/');
   await checkNavigation();
   if (requirePersistent) {
     for (const path of ['/data/', '/troubleshooting/', '/']) {

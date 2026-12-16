@@ -52,9 +52,9 @@
       <p>Setting up with an AI agent? Give it the <a href="agent-guide.md">agent guide</a> for installation checks and MCP tool usage. The <a href="llms.txt">agent index</a> lists related documentation.</p>
       <h2 id="link-from-the-prebuilt-package" tabindex="-1">Link from the prebuilt package</h2>
       <p>Run one command from the extracted Continuum directory after installing and signing in to your chosen agent. If the agent needs a Git working directory, run the same command from your project using the absolute path to the installer.</p>
-<div class="command"><div class="command-head">Codex</div><pre tabindex="0"><code>./install.sh agent codex</code></pre></div>
-<div class="command"><div class="command-head">Grok Build</div><pre tabindex="0"><code>./install.sh agent grok</code></pre></div>
-<div class="command"><div class="command-head">OpenCode</div><pre tabindex="0"><code>./install.sh agent opencode</code></pre></div>
+<div class="command"><div class="command-head">Codex</div><pre tabindex="0"><code data-language="shell">./install.sh agent codex</code></pre></div>
+<div class="command"><div class="command-head">Grok Build</div><pre tabindex="0"><code data-language="shell">./install.sh agent grok</code></pre></div>
+<div class="command"><div class="command-head">OpenCode</div><pre tabindex="0"><code data-language="shell">./install.sh agent opencode</code></pre></div>
       <p>On Windows, use <code>.\install.ps1 agent codex</code>, <code>.\install.ps1 agent grok</code>, or <code>.\install.ps1 agent opencode</code> in PowerShell if the selected CLI is available as an <code>.exe</code>. For a CLI installed as a shell or PowerShell wrapper, run the corresponding manual command below.</p>
       <div class="callout"><p>Registration writes the selected agent’s user configuration. If <code>continuum</code> is already configured, check its executable and database before replacing it. Only connect databases whose contents you are willing to share with the chosen agent and model.</p></div>
       <p>Open a fresh session and <a href="#verify">verify with a tool call</a>. The sections below also show how to register and diagnose each client manually.</p>
@@ -66,19 +66,19 @@
           <button type="button" data-shell-choice="zsh" aria-pressed="false">Zsh</button>
           <button type="button" data-shell-choice="fish" aria-pressed="false">Fish</button>
         </div>
-<div class="command" data-shell="bash"><div class="command-head">Linux · Bash</div><pre tabindex="0"><code>case "${XDG_DATA_HOME:-}" in
+<div class="command" data-shell="bash"><div class="command-head">Linux · Bash</div><pre tabindex="0"><code data-language="bash">case "${XDG_DATA_HOME:-}" in
   /*) continuum_data="$XDG_DATA_HOME" ;;
   *)  continuum_data="$HOME/.local/share" ;;
 esac
 continuum_bin="$continuum_data/continuum/app/continuum"
 continuum_db="$continuum_data/continuum/context.sqlite"</code></pre></div>
-<div class="command" data-shell="zsh"><div class="command-head">Linux · Zsh</div><pre tabindex="0"><code>case "${XDG_DATA_HOME:-}" in
+<div class="command" data-shell="zsh"><div class="command-head">Linux · Zsh</div><pre tabindex="0"><code data-language="zsh">case "${XDG_DATA_HOME:-}" in
   /*) continuum_data="$XDG_DATA_HOME" ;;
   *)  continuum_data="$HOME/.local/share" ;;
 esac
 continuum_bin="$continuum_data/continuum/app/continuum"
 continuum_db="$continuum_data/continuum/context.sqlite"</code></pre></div>
-<div class="command" data-shell="fish"><div class="command-head">Linux · Fish</div><pre tabindex="0"><code>set continuum_data "$HOME/.local/share"
+<div class="command" data-shell="fish"><div class="command-head">Linux · Fish</div><pre tabindex="0"><code data-language="fish">set continuum_data "$HOME/.local/share"
 if set -q XDG_DATA_HOME; and string match -q '/*' -- "$XDG_DATA_HOME"
     set continuum_data "$XDG_DATA_HOME"
 end
@@ -91,35 +91,35 @@ set continuum_db "$continuum_data/continuum/context.sqlite"</code></pre></div>
           <button type="button" data-shell-choice="zsh" aria-pressed="false">Zsh</button>
           <button type="button" data-shell-choice="fish" aria-pressed="false">Fish</button>
         </div>
-<div class="command" data-shell="bash"><div class="command-head">macOS · Bash</div><pre tabindex="0"><code>continuum_bin="$HOME/Library/Application Support/Continuum/app/continuum"
+<div class="command" data-shell="bash"><div class="command-head">macOS · Bash</div><pre tabindex="0"><code data-language="bash">continuum_bin="$HOME/Library/Application Support/Continuum/app/continuum"
 continuum_db="$HOME/Library/Application Support/Continuum/context.sqlite"</code></pre></div>
-<div class="command" data-shell="zsh"><div class="command-head">macOS · Zsh</div><pre tabindex="0"><code>continuum_bin="$HOME/Library/Application Support/Continuum/app/continuum"
+<div class="command" data-shell="zsh"><div class="command-head">macOS · Zsh</div><pre tabindex="0"><code data-language="zsh">continuum_bin="$HOME/Library/Application Support/Continuum/app/continuum"
 continuum_db="$HOME/Library/Application Support/Continuum/context.sqlite"</code></pre></div>
-<div class="command" data-shell="fish"><div class="command-head">macOS · Fish</div><pre tabindex="0"><code>set continuum_bin "$HOME/Library/Application Support/Continuum/app/continuum"
+<div class="command" data-shell="fish"><div class="command-head">macOS · Fish</div><pre tabindex="0"><code data-language="fish">set continuum_bin "$HOME/Library/Application Support/Continuum/app/continuum"
 set continuum_db "$HOME/Library/Application Support/Continuum/context.sqlite"</code></pre></div>
       </div>
-<div class="command"><div class="command-head">Windows · PowerShell</div><pre tabindex="0"><code>$continuum_bin = Join-Path $env:LOCALAPPDATA 'Continuum\app\continuum.exe'
+<div class="command"><div class="command-head">Windows · PowerShell</div><pre tabindex="0"><code data-language="powershell">$continuum_bin = Join-Path $env:LOCALAPPDATA 'Continuum\app\continuum.exe'
 $continuum_db = Join-Path $env:LOCALAPPDATA 'Continuum\context.sqlite'</code></pre></div>
       <p>Keep the same terminal open when running the manual agent commands below. They use the variables from this step. Bash, Zsh, and Fish use the same commands once those paths are set.</p>
       <h2 id="codex" tabindex="-1">Codex</h2>
       <p><a href="https://learn.chatgpt.com/docs/codex/cli">Install the Codex CLI</a> and sign in. Alternatively, use <code>./install.sh codex-config</code> or <code>.\install.ps1 codex-config</code> to print a TOML snippet for your Codex config.</p>
-<div class="command"><div class="command-head">Codex CLI</div><pre tabindex="0"><code>codex mcp add continuum -- &quot;$continuum_bin&quot; mcp &quot;$continuum_db&quot;
+<div class="command"><div class="command-head">Codex CLI</div><pre tabindex="0"><code data-language="shell">codex mcp add continuum -- &quot;$continuum_bin&quot; mcp &quot;$continuum_db&quot;
 codex mcp list</code></pre></div>
       <p>Start a fresh Codex session and run the <a href="#verify">tool check</a>. <a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli">Official Codex MCP guide</a>.</p>
       <h2 id="grok" tabindex="-1">Grok Build</h2>
       <p>Install the Grok Build CLI and complete its own sign-in. Run these commands where you normally use Grok Build.</p>
-<div class="command"><div class="command-head">Grok Build CLI</div><pre tabindex="0"><code>grok mcp add continuum -- &quot;$continuum_bin&quot; mcp &quot;$continuum_db&quot;
+<div class="command"><div class="command-head">Grok Build CLI</div><pre tabindex="0"><code data-language="shell">grok mcp add continuum -- &quot;$continuum_bin&quot; mcp &quot;$continuum_db&quot;
 grok mcp doctor continuum</code></pre></div>
       <p>The default registration is user-wide. The doctor checks the MCP handshake and tool discovery. <a href="https://docs.grok.com/build/overview">Grok Build setup</a> · <a href="https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/07-mcp-servers.md">Grok Build MCP guide</a>.</p>
       <h2 id="opencode" tabindex="-1">OpenCode</h2>
       <p><a href="https://opencode.ai/docs/">Install OpenCode</a> and configure a model provider. Run the following inside a Git repository.</p>
-<div class="command"><div class="command-head">OpenCode CLI</div><pre tabindex="0"><code>opencode mcp add continuum --global -- &quot;$continuum_bin&quot; mcp &quot;$continuum_db&quot;
+<div class="command"><div class="command-head">OpenCode CLI</div><pre tabindex="0"><code data-language="shell">opencode mcp add continuum --global -- &quot;$continuum_bin&quot; mcp &quot;$continuum_db&quot;
 opencode mcp list</code></pre></div>
       <p>If your version opens an interactive configuration wizard, select a local server and use the same executable and arguments. See the <a href="https://opencode.ai/docs/mcp-servers/">OpenCode MCP guide</a> and <a href="https://opencode.ai/docs/cli/commands/#mcp">CLI reference</a>.</p>
       <div class="callout"><p>If the first check shows <strong>pending</strong> or an empty list, open OpenCode normally in that project and let it start. Then check <strong>/mcps</strong> in that session or rerun <code>opencode mcp list</code> from the same directory. Use <code>opencode debug config</code> if you need to confirm registration. See the <a href="https://github.com/anomalyco/opencode/issues/63053">upstream cold-start report</a>.</p></div>
       <h2 id="verify" tabindex="-1">Verify with a real tool call</h2>
       <p>Start a new session in the selected CLI. Ask for the following with only synthetic context enabled during testing.</p>
-<div class="command"><div class="command-head">Agent prompt</div><pre tabindex="0"><code>List enabled Continuum contexts with list_projects. Return titles and IDs only.</code></pre></div>
+<div class="command"><div class="command-head">Agent prompt</div><pre tabindex="0"><code data-language="plaintext">List enabled Continuum contexts with list_projects. Return titles and IDs only.</code></pre></div>
       <aside class="callout callout-success">
         <h3>Look for your shared title</h3>
         <p>An empty list is expected before sharing your first conversation. If a context is already <strong>On</strong>, its title should appear. Follow <a href="getting-started.html">Getting started</a> to share a sample and retrieve it.</p>

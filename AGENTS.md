@@ -34,6 +34,10 @@ In Bridge interfaces, distinguish operational states with visible labels and a c
 
 Use [DESIGN.md](DESIGN.md) and the [Continuum anti-slop skill](skills/continuum-anti-slop/SKILL.md) for documentation and user interface changes.
 
+## Documentation drift
+
+When changing releases, packaging, installation, CLI or MCP contracts, provider support, or docs navigation, run the [documentation drift audit](docs/ROADMAP.md#documentation-drift-audit) as part of review. Search user-facing prose, commands, agent instructions, and tests for the old value and any new duplicate. Trace each changing value to an authoritative source and derive it where practical. Record unresolved duplication in the [inventory](docs/ROADMAP.md#documentation-data) with its source and a verification step. Preserve intentional historical snapshots and distinguish current source capabilities from released and verified capabilities.
+
 ## README design
 
 Design the README for a first-time user. Lead with the product mark, a one-sentence benefit, visible install and documentation links, and a lightweight demo with alt text. Combine meaningful icons, factual badges, lists, diagrams, compatibility tables, and expandable details where they help readers scan, compare, or act. Put setup steps in execution order and include a visible success check. Verify asset paths, links, and support claims. Show actual product UI when demonstrating a workflow. Label synthetic fixtures and distinguish their results from signed-in provider tests. Keep detailed reference material in the documentation.
