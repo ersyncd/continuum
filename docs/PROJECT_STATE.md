@@ -1,18 +1,28 @@
 # Project state
 
+## Production documentation audit
+
+An anonymous HTTP check of `continuum-bridge.vercel.app` passed for the overview and its assets. All six documentation articles returned Vercel `NOT_FOUND` at the linked `.html` routes. The extensionless installation route also returned 404. Vercel CLI 69.2.0 reported a logged-out session, so deployment settings and build logs could not be inspected. The precise cause of the hosted routing failure remains unconfirmed.
+
+The website now explicitly configures static deployment from `website/build` and preserves `.html` URLs for hosted and offline use. All seven pages, two agent files, and four asset requests passed against a local HTTP server serving the production build. The same smoke test checks the build in CI and can check a deployed URL without credentials. See [deployment verification](INTEGRATION_TEST.md#documentation-deployment). The new [agent guide](site/agent-guide.md) covers the 14 production MCP tools and is indexed in [llms.txt](site/llms.txt). Both files are included in future installer bundles.
+
+The GitHub repository is private, and its prerelease returned 404 to the anonymous GitHub API. The published Linux x64 archive and checksum passed the isolated package check using authorized download access and Cargo off PATH. Public documentation deployment and an approved public installer distribution remain pending.
+
+Rust formatting, strict Clippy, seven unit tests, the locked release build, and the isolated protocol and lifecycle suite passed in this audit. The Lite harness passed with real Brave and Codex App Server on synthetic ChatGPT, Gemini, and DeepSeek fixtures. No signed-in provider or model round trip was part of this audit.
+
 ## Continuum Lite 0.1.0 prerelease
 
 The prebuilt installer can validate and restore a Continuum backup during first setup with `install --restore-from BACKUP`. Existing databases and SQLite sidecars are protected. Windows now exposes the same SQLite check, snapshot, export, restore, and confirmed deletion commands as Linux and macOS. Windows uses inherited permissions, and publication of new lifecycle files requires a local filesystem that supports hard links. The [migration walkthrough](site/data.html#move-to-another-computer) explains moving data from an older machine without copying a live database.
 
 The [private prerelease](https://github.com/ersyncd/continuum/releases/tag/v0.1.0) includes four prebuilt bundles and their checksums. The [release package matrix](https://github.com/ersyncd/continuum/actions/runs/49677192258) passed on native Linux x64, macOS Apple silicon, macOS Intel, and Windows x64 runners. Its source tree matches the release tag. Each package passed the installed launcher, MCP visibility with a context On and Off, fresh server startup, data preservation on reinstall and uninstall, and backup restore into a clean installation on that runner. The downloaded Linux archive also passed locally with Cargo off PATH. Direct Linux-to-Windows data transfer and signed-in toolbar tests on Windows and macOS remain unverified.
 
-Vercel is the documentation target. Import `website` as a single SvelteKit project and include source files outside its root for shared documentation and Bridge assets. The application-local Vercel configuration sets the static output directory to `build/`. On this workstation, Vercel CLI returned `login_required` because its saved session has expired. Hosted URL checks are pending authorized Vercel access. GitHub Releases hosts the downloadable installer bundles.
+Vercel is the documentation host. GitHub Releases hosts the private downloadable installer bundles. See the production audit above for current routing and access results.
 
 Rust checks, the SvelteKit build, and installer regression passed. Disposable Brave and Codex App Server passed the Lite suite using synthetic pages for ChatGPT, Gemini, and DeepSeek. The workstation's registered Brave host returned a healthy response and the current MCP session returned an empty enabled-context list. The authorized ChatGPT context was Off. Settings were preserved, so a new signed-in three-provider round trip and restart on this release remain pending. Earlier signed-in results are recorded below by version.
 
 ## Repository bootstrap and documentation build
 
-The hosted documentation uses SvelteKit 3.5.3, Svelte 5.61.1, Vite 8.4.4, and Tailwind CSS 4.3.5. The same articles and shared assets remain available offline. The production build and a link and asset check passed for all seven hosted and offline pages. The README starts with per-user setup and distinguishes desktop Brave registration from browser provider support. Pull requests to `main` run the native, fixture, and website checks. Package builds remain a separate manual workflow.
+The hosted documentation uses SvelteKit 3.5.3, Svelte 5.61.1, Vite 8.4.4, and Tailwind CSS 4.3.5. The same articles and shared assets remain available offline. The production build and a local link and asset check passed for all seven pages. The README starts with per-user setup and distinguishes desktop Brave registration from browser provider support. Pull requests to `main` run the native, fixture, and website checks. Package builds remain a separate manual workflow.
 
 Locally, Rust formatting, strict Clippy, all seven unit tests, the locked release build, preview fixtures, protocol and storage checks, and the Linux prebuilt installer smoke test passed. The Lite harness passed against disposable Brave and Codex App Server on synthetic fixtures for ChatGPT, Gemini, and DeepSeek. The npm and RustSec advisory scans found no issues. Signed-in provider acceptance was outside this bootstrap run. Native macOS and Windows setup, public downloads, and browser store distribution remain pending.
 

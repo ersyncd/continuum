@@ -118,3 +118,19 @@ On the live Gemini site, the empty composer can show the waiting panel before a 
 | Browser-specific resource and long-chat latency measurements | | | Native benchmarks measured separately |
 
 Blank cells indicate live checks pending in this checklist. Historical results and scope are recorded in [project state](PROJECT_STATE.md).
+
+## Documentation deployment
+
+The Vercel project root is `website`. Enable access to source files outside that directory for the shared articles and Bridge icon. The repository's `website/vercel.json` selects a static deployment using `npm run build` and serves `build/` with the documented `.html` URLs.
+
+Run the artifact check after building and repeat the same check against the deployment URL without credentials:
+
+```sh
+cd website
+npm ci --ignore-scripts
+npm run build
+npm run check:production
+npm run check:production -- https://continuum-bridge.vercel.app
+```
+
+The hosted check requires all seven documentation pages, both agent files, and the shared styles, script, and icon to return HTTP 200 with the expected content types. Confirm public installer availability separately using an unauthenticated request to the approved release asset. GitHub account access to the current private prerelease does not establish public availability.

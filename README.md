@@ -15,7 +15,8 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-the-bridge-works">How it works</a> ·
   <a href="#daily-use">Daily use</a> ·
-  <a href="#compatibility">Compatibility</a>
+  <a href="#compatibility">Compatibility</a> ·
+  <a href="docs/site/agent-guide.md">Agent guide</a>
 </p>
 
 ## Quick start

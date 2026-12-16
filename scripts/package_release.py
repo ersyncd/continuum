@@ -31,7 +31,7 @@ def bundle_files(binary, windows):
     for name in EXTENSION_FILES:
         yield ROOT / "extension" / name, f"extension/{name}", 0o644
     for page in sorted((ROOT / "docs/site").iterdir()):
-        if page.suffix in {".html", ".css", ".js"}:
+        if page.suffix in {".html", ".css", ".js", ".md", ".txt"}:
             yield page, f"docs/site/{page.name}", 0o644
 
 

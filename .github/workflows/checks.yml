@@ -53,4 +53,5 @@ jobs:
           cache-dependency-path: website/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run build
+      - run: npm run check:production
       - run: npm audit --audit-level=low
