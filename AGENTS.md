@@ -34,6 +34,14 @@ In Bridge interfaces, distinguish operational states with visible labels and a c
 
 Use [DESIGN.md](DESIGN.md) and the [Continuum anti-slop skill](skills/continuum-anti-slop/SKILL.md) for documentation and user interface changes.
 
+## Source, releases, and deployment
+
+- Use GitHub as the source of truth for tracked code, documentation, build scripts, dependencies, and deployment configuration. Review, verify, and publish source changes through Git. Keep release tags, release notes, build provenance, and canonical versioned installer artifacts with the corresponding GitHub release.
+- Use Vercel to build and serve the website. Production follows the configured GitHub production branch. Use preview deployments for review. Keep Vercel-specific operations such as domains, redirects configured in the dashboard, deployment promotion, and rollback in Vercel. Reconcile any lasting behavior change with the tracked configuration or record where it is managed.
+- Use Vercel Blob for anonymous installer downloads when the canonical GitHub release requires authentication. Publish only approved release assets from that release, use immutable versioned paths, and verify the public files against the canonical checksums. Verify download links anonymously before updating the public install page. Keep package version and support claims tied to verified release artifacts.
+- Decide by what is changing. A website or download-picker edit goes through GitHub and deploys through Vercel. A native, extension, or installer change goes through GitHub and needs a new release before public download links advance. A hosting-only change belongs in Vercel. When a change spans both systems, verify the release, public download, and deployed website independently.
+- Keep repository visibility, public artifact access, production deployment, and release publication as separate authorization decisions. Use the existing approval rules. Keep credentials, local databases, browser profiles, and captured context out of both services.
+
 ## Documentation drift
 
 When changing releases, packaging, installation, CLI or MCP contracts, provider support, or docs navigation, run the [documentation drift audit](docs/ROADMAP.md#documentation-drift-audit) as part of review. Search user-facing prose, commands, agent instructions, and tests for the old value and any new duplicate. Trace each changing value to an authoritative source and derive it where practical. Record unresolved duplication in the [inventory](docs/ROADMAP.md#documentation-data) with its source and a verification step. Preserve intentional historical snapshots and distinguish current source capabilities from released and verified capabilities.
