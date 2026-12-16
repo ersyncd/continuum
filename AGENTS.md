@@ -33,3 +33,7 @@ When the user enables unattended mode, run authorized checks and browser interac
 In Bridge interfaces, distinguish operational states with visible labels and a color or other visual mark. Keep the label readable without relying on color alone.
 
 Use [DESIGN.md](DESIGN.md) and the [Continuum anti-slop skill](skills/continuum-anti-slop/SKILL.md) for documentation and user interface changes.
+
+## README design
+
+Design the README for a first-time user. Lead with the product mark, a one-sentence benefit, visible install and documentation links, and a lightweight demo with alt text. Combine meaningful icons, factual badges, lists, diagrams, compatibility tables, and expandable details where they help readers scan, compare, or act. Put setup steps in execution order and include a visible success check. Verify asset paths, links, and support claims. Label illustrated demos and synthetic examples accurately. Keep detailed reference material in the documentation.
