@@ -61,14 +61,7 @@ The test passes when the agent quotes **Hello, Orbit** and identifies the saved 
 
 ## How the bridge works
 
-```mermaid
-flowchart LR
-    Chat["Selected browser chat"] <-->|"Rendered messages and approved summary requests"| Bridge["Continuum Bridge"]
-    Bridge <-->|"Native Messaging"| Host["Continuum host"]
-    Host <--> DB[("Local SQLite")]
-    DB <-->|"Project-scoped reads and writes"| MCP["Continuum MCP server"]
-    MCP <-->|"stdio"| Agent["Coding agent"]
-```
+[![Continuum flow. Browser chat and Bridge connect through the native host to local SQLite. The coding agent reads shared chat excerpts over MCP, saves handoffs locally, and can send authorized summary requests back through Bridge.](docs/media/bridge-flow.svg)](docs/media/bridge-flow.svg)
 
 When you start sharing a chat, Bridge creates a context using the chat title when available. The context is a local collection for the conversation, any separately requested chatbot summaries, and notes or handoffs saved by coding agents. You can rename it from the popup.
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="342" viewBox="0 0 800 342" role="img" aria-labelledby="title description">
+  <title id="title">How context moves through Continuum</title>
+  <desc id="description">Browser chat and the Bridge extension connect via Native Messaging to the Continuum host. The host and MCP server read and write the same local SQLite database. The coding agent calls MCP over stdio. Chat messages flow to the agent, handoffs stay in SQLite, and authorized summary requests return to the chat.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto-start-reverse">
+      <path d="m2 1 6 4-6 4" fill="none" stroke="#18243a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="798" height="340" rx="21" fill="#f5f7fc" stroke="#d7dfed" stroke-width="2"/>
+  <g fill="none" stroke="#214eb6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 42q12-1 26 0m-5-5 5 5-5 5"/>
+    <path d="M57 242q-13 1-26 0m6-5-6 5 6 5"/>
+  </g>
+
+  <g font-family="system-ui, sans-serif" fill="#18243a">
+    <text x="70" y="47" font-size="22" font-weight="700">Browser to agent</text>
+    <text x="70" y="72" font-size="17" fill="#4e5e77">Share a chat so the agent can retrieve relevant excerpts.</text>
+
+    <g stroke="#18243a" stroke-width="1.9" stroke-linejoin="round">
+      <path d="M30 106q62-3 131-1l2 104q-67 3-133 0z" fill="#fff"/>
+      <path d="M192 107q58-4 134 0l-1 102q-70 2-133 0z" fill="#fff"/>
+      <path d="M352 107q45-6 95-2l-2 104q-48 5-94 0z" fill="#e8efff" stroke="#214eb6" stroke-width="2.3"/>
+      <path d="M475 106q62-3 134 0l-2 102q-60 4-132 1z" fill="#fff"/>
+      <path d="M638 106q64-4 132 1l-1 102q-67 2-132 0z" fill="#fff"/>
+    </g>
+
+    <g text-anchor="middle" font-size="19" font-weight="700">
+      <text x="96" y="151">Browser chat</text>
+      <text x="259" y="151">Native host</text>
+      <text x="399" y="151">Local</text>
+      <text x="399" y="174">SQLite</text>
+      <text x="542" y="151">MCP server</text>
+      <text x="703" y="151">Coding</text>
+      <text x="703" y="174">agent</text>
+    </g>
+    <g text-anchor="middle" font-size="15" fill="#4e5e77">
+      <text x="96" y="178">Bridge extension</text>
+      <text x="259" y="178">Native Messaging</text>
+      <text x="542" y="178">MCP over stdio</text>
+    </g>
+
+    <g fill="none" stroke="#18243a" stroke-width="1.7" stroke-linecap="round" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M167 159q10-2 20 0"/>
+      <path d="M329 159q9 2 19 0"/>
+      <path d="M451 159q9-2 19 0"/>
+      <path d="M613 159q9 2 20 0"/>
+    </g>
+
+    <text x="70" y="248" font-size="22" font-weight="700">Agent to browser</text>
+    <text x="70" y="273" font-size="17" fill="#4e5e77">Authorized summary requests travel back to the shared chat.</text>
+    <text x="70" y="313" font-size="17" fill="#18243a">Handoffs stay in SQLite for the next session.</text>
+  </g>
+  <path d="M70 284q247 3 505 0" fill="none" stroke="#d7dfed" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
