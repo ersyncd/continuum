@@ -1,8 +1,8 @@
 import { documentData, pages } from '#lib/documents.server.js';
 
 export const entries = () => pages.filter(([id]) => id !== 'index')
-  .map(([id]) => ({ document: `${id}.html` }));
+  .map(([id]) => ({ document: id }));
 
 export const load = ({ params }) => ({
-  document: documentData(params.document.endsWith('.html') ? params.document.slice(0, -5) : '')
+  document: documentData(params.document)
 });

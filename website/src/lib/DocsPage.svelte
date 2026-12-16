@@ -2,7 +2,14 @@
   import { asset, resolve } from '$app/paths';
   let { document } = $props();
 
-  const pageUrl = (slug) => slug === 'index' ? resolve('/') : resolve('/[document]', { document: `${slug}.html` });
+  const pageUrl = (slug) => slug === 'index' ? resolve('/') : resolve('/[document]/', { document: slug });
+  const article = $derived(document.article.replace(
+    /href="([a-z-]+)\.html(#[^"]*)?"|href="(agent-guide\.md|llms\.txt)"/g,
+    (link, slug, fragment = '', file) => {
+      if (file) return `href="${asset(`/${file}`)}"`;
+      return document.pages.some(([id]) => id === slug) ? `href="${pageUrl(slug)}${fragment}"` : link;
+    }
+  ));
 </script>
 
 <svelte:head><title>{document.title} · Continuum Docs</title></svelte:head>
@@ -45,7 +52,7 @@
   {/if}
   <main id="content" class:prose={document.slug !== 'index'}>
     <!-- This HTML is authored in the repository and ships in the offline release. -->
-    {@html document.article}
+    {@html article}
   </main>
 </div>
 <footer>Continuum Lite · Local-first context for browser chats and coding agents</footer>

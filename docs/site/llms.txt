@@ -7,15 +7,15 @@ Start with the agent guide. The public documentation describes a private v0.1.0 
 ## Agent documentation
 
 - [Agent guide](https://continuum-bridge.vercel.app/agent-guide.md): Setup, verification, tool calls, and permission boundaries.
-- [MCP reference](https://continuum-bridge.vercel.app/reference.html): Context discovery, summaries, requests, and handoffs.
+- [MCP reference](https://continuum-bridge.vercel.app/reference/): Context discovery, summaries, requests, and handoffs.
 
 ## Setup and operations
 
-- [Installation](https://continuum-bridge.vercel.app/install.html): Prebuilt bundles for Linux, macOS, and Windows.
-- [Connect a coding agent](https://continuum-bridge.vercel.app/agents.html): Codex, Grok Build, and OpenCode configuration.
-- [Getting started](https://continuum-bridge.vercel.app/getting-started.html): Share and retrieve a conversation.
+- [Installation](https://continuum-bridge.vercel.app/install/): Prebuilt bundles for Linux, macOS, and Windows.
+- [Connect a coding agent](https://continuum-bridge.vercel.app/agents/): Codex, Grok Build, and OpenCode configuration.
+- [Getting started](https://continuum-bridge.vercel.app/getting-started/): Share and retrieve a conversation.
 
 ## Optional
 
-- [Troubleshooting](https://continuum-bridge.vercel.app/troubleshooting.html): Diagnose Bridge and MCP connectivity.
-- [Data and recovery](https://continuum-bridge.vercel.app/data.html): Backup, restore, and deletion.
+- [Troubleshooting](https://continuum-bridge.vercel.app/troubleshooting/): Diagnose Bridge and MCP connectivity.
+- [Data and recovery](https://continuum-bridge.vercel.app/data/): Backup, restore, and deletion.

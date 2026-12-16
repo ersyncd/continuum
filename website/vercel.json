@@ -3,5 +3,9 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "build",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/:page(install|getting-started|agents|reference|data|troubleshooting).html", "destination": "/:page/", "permanent": true }
+  ]
 }

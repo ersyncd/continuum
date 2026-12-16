@@ -2,9 +2,9 @@
 
 ## Production documentation audit
 
-An anonymous HTTP check of `continuum-bridge.vercel.app` passed for the overview and its assets. All six documentation articles returned Vercel `NOT_FOUND` at the linked `.html` routes. The extensionless installation route also returned 404. Vercel CLI 69.2.0 reported a logged-out session, so deployment settings and build logs could not be inspected. The precise cause of the hosted routing failure remains unconfirmed.
+An anonymous production HTTP check after GitHub-triggered deployment of `b0b5236` verified the overview, assets, and two agent files. Six documentation articles still returned Vercel `NOT_FOUND` even though the local static build contained their `.html` files. The precise cause of the old hosted routing failure remains unconfirmed.
 
-The website now explicitly configures static deployment from `website/build` and preserves `.html` URLs for hosted and offline use. All seven pages, two agent files, and four asset requests passed against a local HTTP server serving the production build. The same smoke test checks the build in CI and can check a deployed URL without credentials. See [deployment verification](INTEGRATION_TEST.md#documentation-deployment). The new [agent guide](site/agent-guide.md) covers the 14 production MCP tools and is indexed in [llms.txt](site/llms.txt). Both files are included in future installer bundles.
+SvelteKit now prerenders articles as directory indexes. Vercel configuration redirects the old article URLs and the offline bundle keeps its relative `.html` links. The build smoke test passed all seven pages, both agent files, and assets. The same smoke test checks the build in CI and can check anonymous HTTP responses and redirects. See [deployment verification](INTEGRATION_TEST.md#documentation-deployment). The [agent guide](site/agent-guide.md) covers the 14 production MCP tools and is indexed in [llms.txt](site/llms.txt). Both files are included in future installer bundles.
 
 The GitHub repository is private, and its prerelease returned 404 to the anonymous GitHub API. The published Linux x64 archive and checksum passed the isolated package check using authorized download access and Cargo off PATH. Public documentation deployment and an approved public installer distribution remain pending.
 

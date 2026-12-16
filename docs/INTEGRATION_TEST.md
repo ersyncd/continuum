@@ -121,7 +121,7 @@ Blank cells indicate live checks pending in this checklist. Historical results a
 
 ## Documentation deployment
 
-The Vercel project root is `website`. Enable access to source files outside that directory for the shared articles and Bridge icon. The repository's `website/vercel.json` selects a static deployment using `npm run build` and serves `build/` with the documented `.html` URLs.
+The Vercel project root is `website`. Enable access to source files outside that directory for the shared articles and Bridge icon. The repository's `website/vercel.json` selects a static deployment using `npm run build` and serves `build/`. SvelteKit prerenders each article as a directory index, for example `build/install/index.html` for `/install/`. Vercel redirects legacy article URLs such as `/install.html` to the corresponding directory route. Offline bundles retain their relative `.html` links.
 
 Run the artifact check after building and repeat the same check against the deployment URL without credentials:
 
