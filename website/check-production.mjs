@@ -13,6 +13,7 @@ const pages = new Map([
   ['/data/', 'Data &amp; recovery'],
   ['/troubleshooting/', 'Troubleshooting']
 ]);
+const immutable = '/_app/immutable/';
 
 async function read(pathname, type) {
   if (!target) {
@@ -23,18 +24,26 @@ async function read(pathname, type) {
   assert.equal(response.status, 200, `${pathname} HTTP status`);
   const contentType = response.headers.get('content-type') ?? '';
   assert.ok(type.test(contentType), `${pathname} unexpected Content-Type: ${contentType}`);
+  if (pathname.startsWith(immutable)) {
+    const cache = response.headers.get('cache-control') ?? '';
+    assert.match(cache, /\bmax-age=31536000\b/);
+    assert.match(cache, /\bimmutable\b/);
+  }
   return response.text();
 }
 
 const html = /^text\/html\b/;
 const plain = /^text\/plain\b/;
+const javascript = /^(?:text|application)\/(?:x-)?javascript\b/;
+const css = /^text\/css\b/;
+const json = /^application\/json\b/;
 const checks = new Map([
   ...Array.from(pages.keys(), (path) => [path, html]),
   ['/llms.txt', plain],
   ['/agent-guide.md', /^text\/(?:markdown|plain)\b/],
   ['/continuum.svg', /^image\/svg\+xml\b/],
-  ['/styles.css', /^text\/css\b/],
-  ['/docs.js', /^(?:text|application)\/(?:x-)?javascript\b/]
+  ['/styles.css', css],
+  ['/docs.js', javascript]
 ]);
 const bodies = new Map();
 const failures = [];
@@ -43,6 +52,7 @@ async function check(path, type) {
   try {
     const body = await read(path, type);
     assert.ok(body.trim(), `${path} is empty`);
+    if (type === json) assert.equal(JSON.parse(body).type, 'data', `${path} must contain prerendered route data`);
     if (pages.has(path)) {
       assert.match(body, /<main id="content"/);
       assert.ok(body.includes(`<title>${pages.get(path)} · Continuum Docs</title>`), `${path} served the wrong page`);
@@ -67,10 +77,30 @@ for (const page of pages.keys()) {
       failures.push(`${page} does not link ${path}`);
     }
   }
-  const stylesheets = links.filter((link) => link.pathname.startsWith('/_app/immutable/assets/') &&
-    link.pathname.endsWith('.css'));
-  if (!stylesheets.length) failures.push(`${page} has no built stylesheet`);
-  for (const { pathname } of stylesheets) assetChecks.set(pathname, /^text\/css\b/);
+  const stylesheets = [...body.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)];
+  const stylesheet = stylesheets[0]?.[0].match(/\bhref="([^"]+)"/)?.[1];
+  const stylePath = stylesheet && new URL(stylesheet, pageUrl).pathname;
+  if (stylesheets.length !== 1 || !stylePath?.startsWith(immutable)) {
+    failures.push(`${page} must use one fingerprinted stylesheet`);
+  } else {
+    assetChecks.set(stylePath, css);
+  }
+  const router = body.match(/import\("([^"]+\/_app\/immutable\/[^"]+\.js)"\)/)?.[1];
+  const routerPath = router && new URL(router, pageUrl).pathname;
+  if (!routerPath?.startsWith(immutable)) {
+    failures.push(`${page} is missing its fingerprinted router bundle`);
+  } else {
+    assetChecks.set(routerPath, javascript);
+  }
+  assetChecks.set(page + '__data.json', json);
+
+  const scripts = [...body.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
+  const scriptPath = scripts.length === 1 && new URL(scripts[0][1], pageUrl).pathname;
+  if (!scriptPath || !scriptPath.startsWith(immutable) || !/\sdefer(?:\s|=|>)/.test(scripts[0][0])) {
+    failures.push(`${page} must use one deferred fingerprinted script`);
+  } else {
+    assetChecks.set(scriptPath, javascript);
+  }
 }
 await Promise.all([...assetChecks].map(([path, type]) => check(path, type)));
 

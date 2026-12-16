@@ -1,4 +1,3 @@
-// Static HTML and the same small progressive enhancement used by the offline docs.
+// Prerender direct entries and let the shared layout persist during client navigation.
 export const prerender = true;
-export const csr = false;
 export const trailingSlash = 'always';

@@ -1,5 +1,20 @@
 # Project state
 
+## Documentation navigation performance
+
+The hosted site serves prerendered HTML and uses a persistent SvelteKit layout for client navigation. The header, sidebar, and footer stay mounted while the article changes. Sidebar links and the Overview install action preload route data on hover or tap. The build shares one stylesheet and one router bundle, prioritizes CSS at startup, defers documentation controls, and assigns immutable caching to fingerprinted assets. A small inline script restores display preferences before paint. Offline HTML and hosted navigation without JavaScript remain usable.
+
+Local comparison against the optimized static build with full-document navigation. Headless Brave (Chromium 158), 12 samples per build, Brotli, and 150 ms of simulated network latency. Times are p50 / p95 in milliseconds.
+
+| Flow | Baseline | Optimized |
+| --- | ---: | ---: |
+| Overview first contentful paint, empty cache | 436 / 476 | 420 / 448 |
+| Overview → Installation, click to visible article | 390.3 / 408.3 | 222.1 / 247.2 |
+| Installation → Coding agents, click to visible article | 397.5 / 398.2 | 207.6 / 231.8 |
+| Coding agents → MCP reference, after hover preload | — | 52.6 / 66.7 |
+
+Warm navigation reduced p95 click-to-visible latency by 39% for Installation and 42% for Coding agents. The hover result excludes preload time and bytes. With an empty cache, Overview transferred 47,616 encoded bytes versus 7,425 for the static baseline. The client router was ready at 771 / 940 ms. Local HTTP and browser checks passed for the seven routes, route data, mobile navigation, Back and Forward, section anchors, persisted theme and shell, clipboard copying, direct access without JavaScript, and offline preferences. Public Vercel performance for this build remains unmeasured. See [reproduction commands](INTEGRATION_TEST.md#navigation-performance).
+
 ## Production documentation audit
 
 An anonymous production HTTP check after GitHub-triggered deployment of `b0b5236` verified the overview, assets, and two agent files. Six documentation articles still returned Vercel `NOT_FOUND` even though the local static build contained their `.html` files. The precise cause of the old hosted routing failure remains unconfirmed.

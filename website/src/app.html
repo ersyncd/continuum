@@ -4,8 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="%sveltekit.assets%/continuum.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="%sveltekit.assets%/styles.css">
-    <script src="%sveltekit.assets%/docs.js"></script>
+    <script>
+      // Apply stored preferences before the first paint. Controls initialize after parsing.
+      try {
+        const theme = localStorage.getItem('continuum-docs-theme');
+        const shell = localStorage.getItem('continuum-docs-shell');
+        if (theme === 'dark') document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.shellPreference = ['zsh', 'fish'].includes(shell) ? shell : 'bash';
+      } catch {
+        document.documentElement.dataset.shellPreference = 'bash';
+      }
+    </script>
     %sveltekit.head%
   </head>
   <body>

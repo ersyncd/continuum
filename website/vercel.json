@@ -5,6 +5,9 @@
   "outputDirectory": "build",
   "cleanUrls": false,
   "trailingSlash": true,
+  "headers": [
+    { "source": "/_app/immutable/:asset*", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ],
   "redirects": [
     { "source": "/:page(install|getting-started|agents|reference|data|troubleshooting).html", "destination": "/:page/", "permanent": true }
   ]

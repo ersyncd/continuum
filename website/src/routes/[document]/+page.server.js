@@ -1,4 +1,5 @@
-import { documentData, pages } from '#lib/documents.server.js';
+import { documentData } from '#lib/documents.server.js';
+import { pages } from '#lib/pages.js';
 
 export const entries = () => pages.filter(([id]) => id !== 'index')
   .map(([id]) => ({ document: id }));

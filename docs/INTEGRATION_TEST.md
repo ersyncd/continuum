@@ -133,4 +133,19 @@ npm run check:production
 npm run check:production -- https://continuum-bridge.vercel.app
 ```
 
-The hosted check requires all seven documentation pages, both agent files, and the shared styles, script, and icon to return HTTP 200 with the expected content types. Confirm public installer availability separately using an unauthenticated request to the approved release asset. GitHub account access to the current private prerelease does not establish public availability.
+The hosted check requires all seven documentation pages, both agent files, and the shared styles, script, and icon to return HTTP 200 with the expected content types. Each page must use one fingerprinted stylesheet and one deferred, fingerprinted script. The router bundle and all seven prerendered route-data files must also be available. Fingerprinted assets must return an immutable one-year cache policy. Confirm public installer availability separately using an unauthenticated request to the approved release asset. GitHub account access to the current private prerelease does not establish public availability.
+
+### Navigation performance
+
+Run from the repository root with Brave available on PATH. Set `BROWSER` to another Chromium executable if needed. The harness uses a disposable headless profile and private DevTools pipe.
+
+```sh
+node website/measure-navigation.mjs https://continuum-bridge.vercel.app 12
+THROTTLE=1 REQUIRE_PERSISTENT=1 node website/measure-navigation.mjs --build website/build 12
+```
+
+For an A/B comparison, run against both build directories under the same settings. Omit `REQUIRE_PERSISTENT` on the build that uses full document navigation. The loopback server uses Brotli, HTML revalidation, and immutable caching for fingerprinted assets. Throttling simulates 150 ms latency, 1.6 Mbps down, and 750 kbps up. Each sample clears the browser cache, loads Overview, and clicks Installation and Coding agents without a deliberate hover pause. The persistent build also tests a link after its hover prefetch completes.
+
+The report includes p50 and p95 for cold first contentful paint and warm click-to-visible time. The warm metric includes up to one polling interval and two animation frames after the new article becomes visible. The hover timing excludes prefetch time and its network transfer. Cold transfer size includes router setup. The browser process and network connection can be reused across samples.
+
+The harness verifies that navigation preserves the original document, header, and sidebar. Browser checks cover section links, Back and Forward, desktop and mobile navigation, theme and shell preferences, and actual clipboard output. Local runs also exercise direct entry with JavaScript disabled and preference persistence in the offline guide.
