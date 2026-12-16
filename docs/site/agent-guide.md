@@ -4,7 +4,7 @@ Continuum shares explicitly enabled browser conversations and project notes thro
 
 ## Install and verify
 
-1. Identify the OS, CPU architecture, existing coding agent, and desktop Brave profile. Use an authorized prebuilt bundle or a user-provided checkout. The v0.1.0 GitHub release is private. If a bundle is unavailable, report the missing access. [Installation](install.html)
+1. Identify the OS, CPU architecture, existing coding agent, and desktop Brave profile. Use an authorized prebuilt bundle or a user-provided checkout. The installation page lists public v0.1.0 prerelease archives and checksums. If a matching bundle is unavailable, report the unsupported target. [Installation](install.html)
 2. Verify the archive against its matching checksum from the trusted release before extraction. Install as the current user with `./install.sh` on Linux/macOS or `.\install.ps1` in PowerShell. Obtain authorization before changing a persistent installation or client configuration.
 3. Follow the installer output for the managed Bridge directory. Load that directory in Brave when supported and authorized. Run `./install.sh doctor` or `.\install.ps1 doctor` to check registration, then verify **Local bridge → Connected** in the real toolbar popup.
 4. Link the selected client using the wrapper's `agent codex`, `agent grok`, or `agent opencode` subcommand. Use the manual instructions for unsupported CLI wrappers or existing custom setup. Preserve other MCP entries. [Client setup](agents.html)

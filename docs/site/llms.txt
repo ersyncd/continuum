@@ -2,7 +2,7 @@
 
 > Continuum Lite lets a browser chat and a coding agent share selected context through a local SQLite database and an MCP stdio server.
 
-Start with the agent guide. The public documentation describes a private v0.1.0 prerelease. The installer requires an authorized GitHub account or a trusted existing bundle.
+Start with the agent guide. The installation page provides public v0.1.0 prerelease archives and checksums.
 
 ## Agent documentation
 

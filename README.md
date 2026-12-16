@@ -7,7 +7,7 @@
 <p align="center">Share a browser conversation once. Let your coding agent look up the decisions it needs and leave a handoff for the next session.</p>
 
 <p align="center">
-  <a href="https://github.com/ersyncd/continuum/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/Download-v0.1.0_prerelease-4338a8" alt="Download v0.1.0 prerelease"></a>
+  <a href="https://continuum-bridge.vercel.app/install/#download"><img src="https://img.shields.io/badge/Download-v0.1.0_prerelease-4338a8" alt="Download v0.1.0 prerelease"></a>
   <a href="https://continuum-bridge.vercel.app/"><img src="https://img.shields.io/badge/Read-documentation-27354d" alt="Read the documentation"></a>
 </p>
 
@@ -25,7 +25,7 @@ You’ll need desktop Brave Stable, Python 3.9 or newer, and a coding agent. The
 
 ### 1. Install Continuum
 
-Download the archive for your computer from [Releases](https://github.com/ersyncd/continuum/releases/tag/v0.1.0). Extract it, open a terminal **inside the extracted folder**, and run the matching command.
+Download the archive for your computer from [Installation](https://continuum-bridge.vercel.app/install/#download). Extract it, open a terminal **inside the extracted folder**, and run the matching command.
 
 | Computer | Archive | Command |
 | --- | --- | --- |
